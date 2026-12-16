@@ -5,7 +5,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "D4S — AI-Powered SEO \u0026 Digital Marketing Agency" }] }),
+  head: () => ({
+    meta: [
+      { title: "D4S — AI-Powered SEO & Digital Marketing Agency" },
+      { name: "description", content: "D4S combines predictive search models with senior strategists to grow rankings, traffic and revenue across Google and AI answers." },
+      { property: "og:title", content: "D4S — AI-Powered SEO & Digital Marketing Agency" },
+      { property: "og:description", content: "D4S combines predictive search models with senior strategists to grow rankings, traffic and revenue across Google and AI answers." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: { "data-site-import-responsive-incomplete": "class-range-budget" } } },
   component: Index,
 });
