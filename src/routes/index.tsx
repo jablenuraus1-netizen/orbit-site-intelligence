@@ -1,5 +1,6 @@
-import type { CSSProperties } from "react";
-import { useEffect } from "react";
+import type { CSSProperties, FormEvent, MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUp, BrainCircuit, ChartLine, ChevronLeft, ChevronRight, Menu, Pause, Play, Rocket, ScanSearch, Star, X, type LucideIcon } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
@@ -10,20 +11,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  useImportedLayout();
+  const { curtain, handleAnchorClick } = useCurtainNavigation();
   return (
-    <>
+    <div className="contents" onClick={handleAnchorClick}>
       <style>{capturedCSS}</style>
       <a className={"\x73r-only \x66ocus:\x6eot-sr-only \x66ocus:\x66ixed focus:top-3 focus:left-3 focus:z-80 focus:rounded-lg \x66ocus:\x62g-primary focus:px-4 focus:py-2 focus:text-primary-foreground"} href="#services">Skip to content</a>
       <div className="pointer-events-none fixed inset-0 z-90" aria-hidden="true">
-        <div className={"absolute \x69nset-x-0 top-0 h-1/2 \x61nimate-intro-top bg-background"} style={{ visibility: "hidden", transform: "translateY(-101%)" }} />
-        <div className={"absolute \x69nset-x-0 bottom-0 h-1/2 \x61nimate-intro-bottom bg-background"} style={{ visibility: "hidden", transform: "translateY(101%)" }} />
-        <div className={"\x62g-gradient-neon absolute \x69nset-x-0 top-1/2 h-px \x6frigin-left \x61nimate-intro-line \x73hadow-glow-cyan"} style={{ transform: "scaleX(1)", opacity: "0" }} />
+        <div className={"absolute \x69nset-x-0 top-0 h-1/2 \x61nimate-intro-top bg-background"} />
+        <div className={"absolute \x69nset-x-0 bottom-0 h-1/2 \x61nimate-intro-bottom bg-background"} />
+        <div className={"\x62g-gradient-neon absolute \x69nset-x-0 top-1/2 h-px \x6frigin-left \x61nimate-intro-line \x73hadow-glow-cyan"} />
       </div>
-      <div className={"\x62g-gradient-neon fixed \x69nset-x-0 top-0 z-60 h-0.5 \x6frigin-left \x73hadow-glow-cyan"} style={{ transform: "scaleX(0)" }} aria-hidden="true" />
-      <div className="pointer-events-none fixed top-0 left-0 z-70" style={{ transform: "translateX(-100px) translateY(-100px)" }} aria-hidden="true">
-        <div className={"-mt-4 -ml-4 size-8 rounded-full \x62order \x62order-neon-cyan \x73hadow-glow-cyan"} style={{ transform: "none", opacity: "0.55" }} />
-      </div>
+      <ScrollProgressBar />
+      <CursorRing />
       <ImportedHeader />
       <main style={{ opacity: "1" }}>
         <ImportedSectionOutrankTomorrowWithAI />
@@ -40,15 +39,50 @@ function Index() {
         <ImportedSectionLetSMapYour />
       </main>
       <ImportedFooter />
-      <ImportedAsideEditWithLovable />
-    </>
+      <CurtainOverlay curtain={curtain} />
+    </div>
   );
 }
 
 function ImportedHeader() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const [hovered, setHovered] = useState<string | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const item of NAV_ITEMS) {
+      const section = document.getElementById(item.id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+  const shown = hovered ?? active;
   return (
     <header className={"fixed \x69nset-x-0 top-0 z-50 px-3 pt-3 sm:px-6"} style={{ opacity: "1", transform: "none" }}>
-      <div className={"mx-auto max-w-6xl rounded-2xl \x62order \x62order-transparent transition-all duration-500"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"glass\",\"shadow-panel\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"glass\",\"shadow-panel\"],\"removed\":[],\"threshold\":633}}"}>
+      <div className={scrolled || menuOpen ? "mx-auto max-w-6xl rounded-2xl \x62order \x62order-transparent transition-all duration-500" + " glass shadow-panel" : "mx-auto max-w-6xl rounded-2xl \x62order \x62order-transparent transition-all duration-500"}>
         <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-5">
           <a className="rounded-lg" aria-label="D4S home" href="#top">
             <span className="inline-flex items-center gap-2.5">
@@ -70,41 +104,46 @@ function ImportedHeader() {
               <span className="font-display text-xl font-semibold tracking-tight text-foreground">D4<span className="text-gradient">S</span></span>
             </span>
           </a>
-          <nav className={"hidden \x6cg:\x62lock"} aria-label="Main">
+          <nav className={"hidden \x6cg:\x62lock"} aria-label="Main" onMouseLeave={() => setHovered(null)}>
             <ul className="flex items-center gap-1">
-              <li>
-                <a className="relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":1296},\"mobile\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":1266}}"} href="#services">Services</a>
-              </li>
-              <li>
-                <a className="relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":3888},\"mobile\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":6963}}"} href="#about">About</a>
-              </li>
-              <li>
-                <a className="relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":5184},\"mobile\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":8229}}"} href="#work">Work</a>
-              </li>
-              <li>
-                <a className="relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":7128},\"mobile\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":12668}}"} href="#process">Process</a>
-              </li>
-              <li>
-                <a className="relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":10368},\"mobile\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":15192}}"} href="#pricing">Pricing</a>
-              </li>
-              <li>
-                <a className="relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-foreground" aria-current="true" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"text-foreground\"],\"removed\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"threshold\":11664},\"mobile\":{\"added\":[\"text-muted-foreground\",\"hover:text-foreground\"],\"removed\":[\"text-foreground\"],\"threshold\":1266}}"} href="#faq">FAQ<span className={"\x62g-gradient-neon absolute \x69nset-x-3.\x35 -bottom-0.5 h-0.5 rounded-full \x73hadow-glow-cyan"} style={{ opacity: "1" }} /></a>
-              </li>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    className={shown === item.id ? "relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-foreground" : "relative block rounded-md px-3.5 py-2 text-sm font-medium transition-colors text-muted-foreground hover:text-foreground"}
+                    aria-current={active === item.id ? "true" : undefined}
+                    href={`#${item.id}`}
+                    onMouseEnter={() => setHovered(item.id)}
+                  >
+                    {item.label}
+                    {shown === item.id ? <span className={"\x62g-gradient-neon absolute \x69nset-x-3.\x35 -bottom-0.5 h-0.5 rounded-full \x73hadow-glow-cyan"} /> : null}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
           <div className="flex items-center gap-2">
             <span className={"hidden \x73m:\x69nline-flex"} style={{ transform: "none" }}>
               <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm cursor-pointer \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 \x62g-gradient-neon \x61nimate-gradient font-semibold text-primary-foreground \x73hadow-glow-cyan transition-shadow duration-300 \x68over:\x73hadow-glow-violet h-10 rounded-md px-6"} href="#contact">Book a strategy call</a>
             </span>
-            <button className={"glass inline-flex size-11 items-center justify-center rounded-xl text-foreground \x6cg:\x68idden"} type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-              <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 5h16" />
-                <path d="M4 12h16" />
-                <path d="M4 19h16" />
-              </svg>
+            <button ref={menuButton} className={"glass inline-flex size-11 items-center justify-center rounded-xl text-foreground \x6cg:\x68idden"} type="button" aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen((value) => !value)}>
+              {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
+        {menuOpen ? (
+          <nav className="d4s-menu-in overflow-hidden lg:hidden" id="mobile-menu" aria-label="Mobile">
+            <ul className="space-y-1 border-t border-border px-3 py-3">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a className="flex min-h-12 items-center rounded-xl px-3 text-base font-medium text-foreground transition-colors hover:bg-secondary" href={`#${item.id}`} onClick={() => setMenuOpen(false)}>{item.label}</a>
+                </li>
+              ))}
+              <li className="pt-2">
+                <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-full \x62g-gradient-neon \x61nimate-gradient font-semibold text-primary-foreground \x73hadow-glow-cyan transition-shadow duration-300 \x68over:\x73hadow-glow-violet h-12 px-7 text-base w-full"} href="#contact" onClick={() => setMenuOpen(false)}>Book a strategy call</a>
+              </li>
+            </ul>
+          </nav>
+        ) : null}
       </div>
     </header>
   );
@@ -115,10 +154,7 @@ function ImportedSectionOutrankTomorrowWithAI() {
     <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28" id="top">
       <div className="absolute inset-0 -z-10" style={{ opacity: "1", transform: "none" }}>
         <div className={"\x67rid-bg absolute inset-0"} />
-        <picture style={{ display: "contents" }}>
-          <source media="(max-width: 767px)" srcSet="/site-assets/bd4509d91ef2fa0b.webp" />
-          <img className="pointer-events-none size-full absolute inset-0" style={{ width: "100%", height: "100%" }} aria-hidden="true" width="1521" height="798" src="/site-assets/280991093d19f005.webp" data-site-import-static-fallback="canvas" alt="" />
-        </picture>
+        <HeroNetworkCanvas className="absolute inset-0" />
       </div>
       <div className="absolute inset-0 -z-10" style={{ transform: "none" }}>
         <div className={"pointer-events-none absolute rounded-full \x62lur-3xl -top-32 left-[8%] size-112 \x61nimate-pulse-glow \x62g-neon-blue/\x325"} aria-hidden="true" />
@@ -536,6 +572,24 @@ function ImportedSectionSixSystemsOneGrowth() {
 }
 
 function ImportedSectionWatchYourGrowthAs() {
+  const [metricId, setMetricId] = useState(METRICS[0].id);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [feedRunning, setFeedRunning] = useState(false);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    setFeedRunning(!prefersReducedMotion());
+  }, []);
+  useEffect(() => {
+    if (!feedRunning) return;
+    const timer = window.setInterval(() => setTick((value) => value + 1), FEED_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [feedRunning]);
+  const metric = METRICS.find((option) => option.id === metricId) ?? METRICS[0];
+  const chart = useMemo(() => buildChart(metric.series), [metric]);
+  const accent = ACCENT_CLASS[metric.accent];
+  const color = ACCENT_VAR[metric.accent];
+  const pointIndex = hovered ?? metric.series.length - 1;
+  const point = chart.points[pointIndex];
   return (
     <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:py-32" id="platform">
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl top-1/3 right-[-12%] size-120 \x62g-neon-cyan/\x310"} aria-hidden="true" />
@@ -546,67 +600,77 @@ function ImportedSectionWatchYourGrowthAs() {
           <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>Every client gets a live view of rankings, traffic and AI visibility. Explore this sample: switch the metric and move across the chart.</p>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="glass neon-border spotlight relative rounded-2xl flex flex-col p-5 sm:col-span-2 sm:p-7 lg:col-span-4 lg:row-span-2" style={{ "--spot": "var(--neon-cyan)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
+          <div className="glass neon-border spotlight relative rounded-2xl flex flex-col p-5 sm:col-span-2 sm:p-7 lg:col-span-4 lg:row-span-2" style={{ "--spot": color, opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="eyebrow text-muted-foreground">Organic traffic · 12 months</p>
-                <p className="mt-2 font-display text-4xl font-semibold sm:text-5xl text-neon-cyan">
-                  <span className="tabular-nums">
-                    <span aria-hidden="true">86.4k</span>
-                    <span className={"\x73r-only"}>86.4k</span>
-                  </span>
+                <p className="eyebrow text-muted-foreground">{metric.label} · 12 months</p>
+                <p className={`mt-2 font-display text-4xl font-semibold sm:text-5xl ${accent.text}`}>
+                  <span className="tabular-nums">{formatMetric(metric, metric.total)}</span>
                 </p>
-                <p className="mt-1 inline-flex items-center gap-1 font-mono text-xs text-success"><svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg> +38% vs last quarter</p>
+                <p className="mt-1 inline-flex items-center gap-1 font-mono text-xs text-success"><ArrowUp className="size-3.5" aria-hidden="true" /> {metric.delta}</p>
               </div>
               <div className={"flex flex-wrap gap-1 rounded-3xl \x62order \x62order-border \x62g-surface/\x370 p-1"} role="group" aria-label="Choose a metric">
-                <button className="relative min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm text-primary-foreground" type="button" aria-pressed="true">
-                  <span className={"\x62g-gradient-neon absolute inset-0 rounded-full \x73hadow-glow-cyan"} style={{ opacity: "1" }} />
-                  <span className="relative">Organic traffic</span>
-                </button>
-                <button className="relative min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm text-muted-foreground hover:text-foreground" type="button" aria-pressed="false">
-                  <span className="relative">Top-3 rankings</span>
-                </button>
-                <button className="relative min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm text-muted-foreground hover:text-foreground" type="button" aria-pressed="false">
-                  <span className="relative">AI citations</span>
-                </button>
+                {METRICS.map((option) => {
+                  const pressed = option.id === metric.id;
+                  return (
+                    <button
+                      key={option.id}
+                      className={pressed ? "relative min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm text-primary-foreground" : "relative min-h-9 rounded-full px-3.5 text-xs font-semibold transition-colors sm:text-sm text-muted-foreground hover:text-foreground"}
+                      type="button"
+                      aria-pressed={pressed}
+                      onClick={() => {
+                        setMetricId(option.id);
+                        setHovered(null);
+                      }}
+                    >
+                      {pressed ? <span className={"\x62g-gradient-neon absolute inset-0 rounded-full \x73hadow-glow-cyan"} /> : null}
+                      <span className="relative">{option.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div className="relative mt-6 min-h-56 grow sm:min-h-72">
-              <svg className="absolute inset-0 size-full touch-pan-y" viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label="Organic traffic over twelve months, rising from 22k to 86.4k">
+              <svg
+                className="absolute inset-0 size-full touch-pan-y"
+                viewBox={`0 0 ${CHART_W} ${CHART_H}`}
+                preserveAspectRatio="none"
+                role="img"
+                aria-label={`${metric.label} over twelve months, rising from ${formatMetric(metric, metric.series[0] ?? 0)} to ${formatMetric(metric, metric.total)}`}
+                onPointerMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const ratio = (event.clientX - rect.left) / rect.width;
+                  setHovered(Math.max(0, Math.min(metric.series.length - 1, Math.round(ratio * (metric.series.length - 1)))));
+                }}
+                onPointerLeave={() => setHovered(null)}
+              >
                 <defs>
                   <linearGradient id="dash-area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="var(--neon-cyan)" stopOpacity="0.32" />
-                    <stop offset="1" stopColor="var(--neon-cyan)" stopOpacity="0" />
+                    <stop offset="0" stopColor={color} stopOpacity="0.32" />
+                    <stop offset="1" stopColor={color} stopOpacity="0" />
                   </linearGradient>
                 </defs>
-                <line className={"\x73troke-border"} x1="0" x2="600" y1="60" y2="60" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
-                <line className={"\x73troke-border"} x1="0" x2="600" y1="120" y2="120" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
-                <line className={"\x73troke-border"} x1="0" x2="600" y1="180" y2="180" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
-                <path style={{ opacity: "1" }} fill="url(#dash-area)" d="M10.0,190.4 C36.4,190.4 36.4,185.1 62.7,185.1 C89.1,185.1 89.1,177.0 115.5,177.0 C141.8,177.0 141.8,179.7 168.2,179.7 C194.5,179.7 194.5,166.3 220.9,166.3 C247.3,166.3 247.3,153.0 273.6,153.0 C300.0,153.0 300.0,139.6 326.4,139.6 C352.7,139.6 352.7,123.5 379.1,123.5 C405.5,123.5 405.5,110.1 431.8,110.1 C458.2,110.1 458.2,86.0 484.5,86.0 C510.9,86.0 510.9,56.6 537.3,56.6 C563.6,56.6 563.6,18.0 590.0,18.0 L590,240 L10,240 Z" />
-                <path fill="none" stroke="var(--neon-cyan)" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" d="M10.0,190.4 C36.4,190.4 36.4,185.1 62.7,185.1 C89.1,185.1 89.1,177.0 115.5,177.0 C141.8,177.0 141.8,179.7 168.2,179.7 C194.5,179.7 194.5,166.3 220.9,166.3 C247.3,166.3 247.3,153.0 273.6,153.0 C300.0,153.0 300.0,139.6 326.4,139.6 C352.7,139.6 352.7,123.5 379.1,123.5 C405.5,123.5 405.5,110.1 431.8,110.1 C458.2,110.1 458.2,86.0 484.5,86.0 C510.9,86.0 510.9,56.6 537.3,56.6 C563.6,56.6 563.6,18.0 590.0,18.0" strokeDasharray="1 0" {...({ pathLength: "1" } as any)} />
-                <line style={{ transform: "translateX(590px)", transformOrigin: "50% 50%", transformBox: "fill-box" } as CSSProperties} x1="0" x2="0" y1="0" y2="240" stroke="var(--neon-cyan)" strokeOpacity="0.5" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
+                {[0.25, 0.5, 0.75].map((ratio) => (
+                  <line key={ratio} className={"\x73troke-border"} x1="0" x2={CHART_W} y1={CHART_H * ratio} y2={CHART_H * ratio} strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
+                ))}
+                <path style={{ transition: `d 0.9s ${EASE}` }} fill="url(#dash-area)" d={chart.area} />
+                <path style={{ transition: `d 0.9s ${EASE}, stroke 0.4s ease-out` }} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" d={chart.line} />
+                {point ? <line style={{ transform: `translateX(${point.x}px)`, transition: "transform 0.25s ease-out" }} x1="0" x2="0" y1="0" y2={CHART_H} stroke={color} strokeOpacity="0.5" strokeDasharray="4 5" vectorEffect="non-scaling-stroke" /> : null}
               </svg>
-              <div className="pointer-events-none absolute top-0 left-0" style={{ left: "98.3333%", top: "7.5%", opacity: "1" }} aria-hidden="true">
-                <span className={"absolute -top-1.5 -left-1.5 size-3 rounded-full \x72ing-4 \x72ing-background \x62g-neon-cyan \x73hadow-glow-cyan"} />
-                <span className="glass absolute bottom-4 rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap right-2">
-                  <span className="block text-muted-foreground">Dec</span>
-                  <span className="block font-mono text-sm text-foreground">86.4k</span>
-                </span>
-              </div>
+              {point ? (
+                <div className="pointer-events-none absolute top-0 left-0" style={{ left: `${(point.x / CHART_W) * 100}%`, top: `${(point.y / CHART_H) * 100}%`, transition: "left 0.25s ease-out, top 0.25s ease-out" }} aria-hidden="true">
+                  <span className={`absolute -top-1.5 -left-1.5 size-3 rounded-full ring-4 ring-background ${accent.dot} ${accent.glow}`} />
+                  <span className={pointIndex > metric.series.length / 2 ? "glass absolute bottom-4 rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap right-2" : "glass absolute bottom-4 rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap left-2"}>
+                    <span className="block text-muted-foreground">{MONTHS[pointIndex]}</span>
+                    <span className="block font-mono text-sm text-foreground">{formatMetric(metric, metric.series[pointIndex] ?? 0)}</span>
+                  </span>
+                </div>
+              ) : null}
             </div>
             <div className="mt-3 flex justify-between px-1 font-mono text-[0.65rem] text-muted-foreground" aria-hidden="true">
-              <span>Jan</span>
-              <span className={"hidden \x73m:\x69nline"}>Feb</span>
-              <span>Mar</span>
-              <span className={"hidden \x73m:\x69nline"}>Apr</span>
-              <span>May</span>
-              <span className={"hidden \x73m:\x69nline"}>Jun</span>
-              <span>Jul</span>
-              <span className={"hidden \x73m:\x69nline"}>Aug</span>
-              <span>Sep</span>
-              <span className={"hidden \x73m:\x69nline"}>Oct</span>
-              <span>Nov</span>
-              <span className={"hidden \x73m:\x69nline text-foreground"}>Dec</span>
+              {MONTHS.map((month, monthIndex) => (
+                <span key={month} className={[monthIndex % 2 === 1 ? "hidden sm:inline" : "", monthIndex === pointIndex ? "text-foreground" : ""].filter(Boolean).join(" ") || undefined}>{month}</span>
+              ))}
             </div>
           </div>
           <div className="glass neon-border spotlight relative rounded-2xl flex items-center gap-5 p-6 lg:col-span-2" style={{ "--spot": "var(--neon-violet)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
@@ -708,7 +772,7 @@ function ImportedSectionWatchYourGrowthAs() {
           <div className="glass neon-border spotlight relative rounded-2xl p-6 lg:col-span-3" style={{ "--spot": "var(--neon-violet)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
             <div className="flex items-center justify-between gap-3">
               <h3 className="inline-flex min-w-0 items-center gap-2 text-base font-semibold">
-                <svg className={"size-4 shrink-0 text-neon-violet \x61nimate-pulse-glow"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg className={feedRunning ? "size-4 shrink-0 text-neon-violet \x61nimate-pulse-glow" : "size-4 shrink-0 text-neon-violet"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
                   <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
                   <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
@@ -717,25 +781,21 @@ function ImportedSectionWatchYourGrowthAs() {
                 </svg>
                 <span className="truncate">Model activity</span>
               </h3>
-              <button className="glass inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-foreground transition-colors hover:text-neon-cyan" type="button"><svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg>Pause feed</button>
+              <button className="glass inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-foreground transition-colors hover:text-neon-cyan" type="button" onClick={() => setFeedRunning((value) => !value)}>
+                {feedRunning ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+                {feedRunning ? "Pause feed" : "Play feed"}
+              </button>
             </div>
             <ul className={"mt-4 \x73pace-y-2"}>
-              <li className={"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl \x62order \x62order-border \x62g-surface/\x360 px-3 py-2.5 text-sm"} style={{ opacity: "1", transform: "none" }}>
-                <span className="truncate text-foreground">Spotted rising demand for “ai overview seo”</span>
-                <span className="font-mono text-[0.7rem] text-muted-foreground">Just now</span>
-              </li>
-              <li className={"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl \x62order \x62order-border \x62g-surface/\x360 px-3 py-2.5 text-sm"} style={{ opacity: "0.88", transform: "none", transformOrigin: "50% 50% 0px" } as CSSProperties}>
-                <span className="truncate text-foreground">Flagged a competitor gaining on 6 keywords</span>
-                <span className="font-mono text-[0.7rem] text-muted-foreground">2 min ago</span>
-              </li>
-              <li className={"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl \x62order \x62order-border \x62g-surface/\x360 px-3 py-2.5 text-sm"} style={{ opacity: "0.76", transform: "none", transformOrigin: "50% 50% 0px" } as CSSProperties}>
-                <span className="truncate text-foreground">Earned a link from an industry publication</span>
-                <span className="font-mono text-[0.7rem] text-muted-foreground">9 min ago</span>
-              </li>
-              <li className={"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl \x62order \x62order-border \x62g-surface/\x360 px-3 py-2.5 text-sm"} style={{ opacity: "0.64", transform: "none", transformOrigin: "50% 50% 0px" } as CSSProperties}>
-                <span className="truncate text-foreground">Forecast updated: +9% sessions next month</span>
-                <span className="font-mono text-[0.7rem] text-muted-foreground">24 min ago</span>
-              </li>
+              {FEED_AGES.map((age, row) => {
+                const position = tick - row + FEED_ITEMS.length * 1000;
+                return (
+                  <li key={tick - row} className={row === 0 && tick > 0 ? "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl \x62order \x62order-border \x62g-surface/\x360 px-3 py-2.5 text-sm" + " d4s-feed-in" : "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl \x62order \x62order-border \x62g-surface/\x360 px-3 py-2.5 text-sm"} style={{ opacity: 1 - row * 0.12, transition: "opacity 0.45s ease-out" }}>
+                    <span className="truncate text-foreground">{FEED_ITEMS[position % FEED_ITEMS.length] ?? ""}</span>
+                    <span className="font-mono text-[0.7rem] text-muted-foreground">{age}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
@@ -1172,6 +1232,43 @@ function ImportedSectionBuiltDifferentFromA() {
 }
 
 function ImportedSectionFromFirstScanTo() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const found = stepRefs.current.findIndex((node) => node === entry.target);
+          if (found >= 0) setActive(found);
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    for (const node of stepRefs.current) if (node) observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const update = () => {
+      const grid = gridRef.current;
+      if (!grid) return;
+      const rect = grid.getBoundingClientRect();
+      const value = rect.height > 0 ? (window.innerHeight * 0.6 - rect.top) / rect.height : 0;
+      setProgress(Math.min(1, Math.max(0, Math.round(value * 500) / 500)));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  const current = PROCESS_STEPS[active] ?? PROCESS_STEPS[0];
+  if (!current) return null;
+  const CurrentIcon = current.icon;
   return (
     <section className="relative px-5 py-24 sm:px-8 lg:py-32" id="process">
       <div className="mx-auto max-w-6xl">
@@ -1180,24 +1277,23 @@ function ImportedSectionFromFirstScanTo() {
           <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>From first scan to <span className="text-gradient">scaled growth</span> in four steps</h2>
           <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>A clear, repeatable process, so you always know what is happening and why.</p>
         </div>
-        <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div ref={gridRef} className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className={"hidden \x6cg:\x62lock"} aria-hidden="true">
             <div className="glass neon-border sticky top-28 flex h-[min(34rem,calc(100vh-9rem))] flex-col overflow-hidden rounded-3xl p-8">
               <div className={"\x67rid-bg absolute inset-0 opacity-70"} />
               <div className="relative flex items-center justify-between font-mono text-xs">
-                <span className="text-neon-violet" style={{ opacity: "1", transform: "none" }}>STEP 03 · Week 4+</span>
+                <span key={active} className="d4s-fade-up text-neon-violet">STEP 0{active + 1} · {current.duration}</span>
                 <span className="flex gap-1.5">
-                  <span className="h-1 rounded-full transition-all duration-500 w-3 bg-border" />
-                  <span className="h-1 rounded-full transition-all duration-500 w-3 bg-border" />
-                  <span className={"h-1 rounded-full transition-all duration-500 w-8 \x62g-neon-cyan \x73hadow-glow-cyan"} />
-                  <span className="h-1 rounded-full transition-all duration-500 w-3 bg-border" />
+                  {PROCESS_STEPS.map((step, index) => (
+                    <span key={step.title} className={index === active ? "h-1 rounded-full transition-all duration-500 w-8 \x62g-neon-cyan \x73hadow-glow-cyan" : "h-1 rounded-full transition-all duration-500 w-3 bg-border"} />
+                  ))}
                 </span>
               </div>
               <div className="relative flex min-h-0 grow items-center justify-center">
-                <span className="text-gradient absolute -right-1 -bottom-4 font-display text-[11rem] leading-none font-semibold" style={{ opacity: "0.22", transform: "none" }}>3</span>
+                <span key={active} className="text-gradient absolute -right-1 -bottom-4 font-display text-[11rem] leading-none font-semibold" style={{ opacity: "0.22", transform: "none" }}>{active + 1}</span>
                 <div className={"relative aspect-square \x70erspective-[\x3900px] h-full max-h-64"}>
                   <div className={"absolute inset-[12%] rounded-full \x62g-neon-blue/\x320 \x62lur-3xl"} aria-hidden="true" />
-                  <div className={"absolute inset-0 \x74ransform-3d"} style={{ transform: "rotateX(18deg) rotateY(-30deg)" }} aria-hidden="true">
+                  <div className={"absolute inset-0 \x74ransform-3d"} style={{ transform: `rotateX(${18 - 30 * progress}deg) rotateY(${-30 + 330 * progress}deg)`, transition: "transform 0.2s ease-out" }} aria-hidden="true">
                     <span className={"absolute inset-0 \x61nimate-holo-ring rounded-full \x62order \x62order-neon-cyan/\x360 \x73hadow-glow-cyan [--tilt:rotateX(72deg)]"}>
                       <span className={"absolute -top-1.5 left-1/2 size-3 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />
                     </span>
@@ -1211,124 +1307,54 @@ function ImportedSectionFromFirstScanTo() {
                     <span className={"glass absolute bottom-[16%] left-[4%] h-12 w-20 \x2dtranslate-z-20 rounded-lg \x62order-neon-violet/\x340 opacity-60"} />
                   </div>
                   <div className={"holo-core absolute inset-[31%] flex \x61nimate-float-slow items-center justify-center rounded-full text-foreground"}>
-                    <span style={{ opacity: "1", transform: "none" }}>
-                      <svg className="size-8" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-                        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
-                        <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
-                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
-                      </svg>
+                    <span key={active} className="d4s-fade-up">
+                      <CurrentIcon className="size-8" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                   </div>
                 </div>
               </div>
-              <div className="relative flex items-end justify-between gap-6" style={{ opacity: "1", filter: "blur(0px)", transform: "none" } as CSSProperties}>
-                <p className="font-display text-3xl font-semibold">Launch sprints</p>
+              <div key={active} className="d4s-fade-up relative flex items-end justify-between gap-6">
+                <p className="font-display text-3xl font-semibold">{current.title}</p>
                 <p className="shrink-0 text-right">
-                  <span className="block font-display text-3xl font-semibold text-neon-cyan">2 wk</span>
-                  <span className="block text-xs text-muted-foreground">sprint cycles</span>
+                  <span className="block font-display text-3xl font-semibold text-neon-cyan">{current.stat.value}</span>
+                  <span className="block text-xs text-muted-foreground">{current.stat.label}</span>
                 </p>
               </div>
             </div>
           </div>
           <div className="relative">
             <div className="absolute top-0 bottom-0 left-6 w-px bg-border" aria-hidden="true">
-              <div className={"\x62g-gradient-neon size-full \x6frigin-top \x73hadow-glow-cyan"} style={{ transform: "scaleY(0)" }} />
+              <div className={"\x62g-gradient-neon size-full \x6frigin-top \x73hadow-glow-cyan"} style={{ transform: `scaleY(${progress})`, transition: "transform 0.2s ease-out" }} />
             </div>
             <ol className={"relative \x73pace-y-12 \x6cg:\x73pace-y-0"}>
-              <li className="relative flex flex-col justify-center pl-18 lg:min-h-[58vh]">
-                <div className="transition-opacity duration-500 lg:opacity-45">
-                  <span className={"absolute top-0 left-0 flex size-12 items-center justify-center rounded-full \x62order bg-background transition-all duration-500 lg:top-1/2 \x6cg:\x2dtranslate-y-1/\x32 \x62order-neon-cyan/\x330 \x74ext-neon-cyan/\x370"}>
-                    <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
-                      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
-                      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
-                      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
-                      <circle cx="12" cy="12" r="3" />
-                      <path d="m16 16-1.9-1.9" />
-                    </svg>
-                  </span>
-                  <p className="font-mono text-xs text-neon-violet">STEP 01 · Week 1–2</p>
-                  <h3 className="mt-2 text-xl font-semibold lg:text-3xl">Neural audit</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:text-base">We scan your site, market and competitors to map every gap and opportunity.</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Crawl &amp; index map</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Competitor gap report</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Quick-win list</li>
-                  </ul>
-                  <p className={"mt-5 text-sm text-muted-foreground \x6cg:\x68idden"}><span className="font-display text-lg font-semibold text-neon-cyan">400+</span> checks run on your site</p>
-                </div>
-              </li>
-              <li className="relative flex flex-col justify-center pl-18 lg:min-h-[58vh]">
-                <div className="transition-opacity duration-500 lg:opacity-45">
-                  <span className={"absolute top-0 left-0 flex size-12 items-center justify-center rounded-full \x62order bg-background transition-all duration-500 lg:top-1/2 \x6cg:\x2dtranslate-y-1/\x32 \x62order-neon-cyan/\x330 \x74ext-neon-cyan/\x370"}>
-                    <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
-                      <path d="M9 13a4.5 4.5 0 0 0 3-4" />
-                      <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
-                      <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
-                      <path d="M6 18a4 4 0 0 1-1.967-.516" />
-                      <path d="M12 13h4" />
-                      <path d="M12 18h6a2 2 0 0 1 2 2v1" />
-                      <path d="M12 8h8" />
-                      <path d="M16 8V5a2 2 0 0 1 2-2" />
-                      <circle cx="16" cy="13" r=".5" />
-                      <circle cx="18" cy="3" r=".5" />
-                      <circle cx="20" cy="21" r=".5" />
-                      <circle cx="20" cy="8" r=".5" />
-                    </svg>
-                  </span>
-                  <p className="font-mono text-xs text-neon-violet">STEP 02 · Week 2–3</p>
-                  <h3 className="mt-2 text-xl font-semibold lg:text-3xl">Strategy model</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:text-base">Forecasts turn findings into a prioritised roadmap with projected revenue impact.</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>12-month traffic forecast</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Prioritised roadmap</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Revenue projection</li>
-                  </ul>
-                  <p className={"mt-5 text-sm text-muted-foreground \x6cg:\x68idden"}><span className="font-display text-lg font-semibold text-neon-cyan">12 mo</span> forecast before you commit</p>
-                </div>
-              </li>
-              <li className="relative flex flex-col justify-center pl-18 lg:min-h-[58vh]">
-                <div className="transition-opacity duration-500">
-                  <span className={"absolute top-0 left-0 flex size-12 items-center justify-center rounded-full \x62order bg-background transition-all duration-500 lg:top-1/2 \x6cg:\x2dtranslate-y-1/\x32 \x73cale-110 \x62order-neon-cyan text-neon-cyan \x73hadow-glow-cyan"}>
-                    <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-                      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
-                      <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
-                      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
-                    </svg>
-                  </span>
-                  <p className="font-mono text-xs text-neon-violet">STEP 03 · Week 4+</p>
-                  <h3 className="mt-2 text-xl font-semibold lg:text-3xl">Launch sprints</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:text-base">Engineers, editors and PR ship improvements in focused two-week sprints.</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Technical fixes shipped</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Content published</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Links earned</li>
-                  </ul>
-                  <p className={"mt-5 text-sm text-muted-foreground \x6cg:\x68idden"}><span className="font-display text-lg font-semibold text-neon-cyan">2 wk</span> sprint cycles</p>
-                </div>
-              </li>
-              <li className="relative flex flex-col justify-center pl-18 lg:min-h-[58vh]">
-                <div className="transition-opacity duration-500 lg:opacity-45">
-                  <span className={"absolute top-0 left-0 flex size-12 items-center justify-center rounded-full \x62order bg-background transition-all duration-500 lg:top-1/2 \x6cg:\x2dtranslate-y-1/\x32 \x62order-neon-cyan/\x330 \x74ext-neon-cyan/\x370"}>
-                    <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-                      <path d="m19 9-5 5-4-4-3 3" />
-                    </svg>
-                  </span>
-                  <p className="font-mono text-xs text-neon-violet">STEP 04 · Ongoing</p>
-                  <h3 className="mt-2 text-xl font-semibold lg:text-3xl">Learn &amp; scale</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:text-base">Live data retrains the plan, doubling down on what compounds.</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Live dashboard</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Monthly model retrain</li>
-                    <li className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>Quarterly forecast review</li>
-                  </ul>
-                  <p className={"mt-5 text-sm text-muted-foreground \x6cg:\x68idden"}><span className="font-display text-lg font-semibold text-neon-cyan">24/7</span> performance tracking</p>
-                </div>
-              </li>
+              {PROCESS_STEPS.map((step, index) => {
+                const isActive = index === active;
+                const Icon = step.icon;
+                return (
+                  <li
+                    key={step.title}
+                    ref={(node) => {
+                      stepRefs.current[index] = node;
+                    }}
+                    className="relative flex flex-col justify-center pl-18 lg:min-h-[58vh]"
+                  >
+                    <div className={isActive ? "transition-opacity duration-500" : "transition-opacity duration-500 lg:opacity-45"}>
+                      <span className={isActive ? "absolute top-0 left-0 flex size-12 items-center justify-center rounded-full \x62order bg-background transition-all duration-500 lg:top-1/2 \x6cg:\x2dtranslate-y-1/\x32 \x73cale-110 \x62order-neon-cyan text-neon-cyan \x73hadow-glow-cyan" : "absolute top-0 left-0 flex size-12 items-center justify-center rounded-full \x62order bg-background transition-all duration-500 lg:top-1/2 \x6cg:\x2dtranslate-y-1/\x32 \x62order-neon-cyan/\x330 \x74ext-neon-cyan/\x370"}>
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <p className="font-mono text-xs text-neon-violet">STEP 0{index + 1} · {step.duration}</p>
+                      <h3 className="mt-2 text-xl font-semibold lg:text-3xl">{step.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground lg:text-base">{step.text}</p>
+                      <ul className="mt-5 flex flex-wrap gap-2">
+                        {step.outputs.map((output) => (
+                          <li key={output} className={"rounded-full \x62order \x62order-border \x62g-secondary/\x360 px-3 py-1 text-xs \x74ext-foreground/\x390"}>{output}</li>
+                        ))}
+                      </ul>
+                      <p className={"mt-5 text-sm text-muted-foreground \x6cg:\x68idden"}><span className="font-display text-lg font-semibold text-neon-cyan">{step.stat.value}</span> {step.stat.label}</p>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </div>
@@ -1338,6 +1364,28 @@ function ImportedSectionFromFirstScanTo() {
 }
 
 function ImportedSectionClientTestimonials() {
+  const count = TESTIMONIALS.length;
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [playing, setPlaying] = useState(false);
+  const dragStart = useRef<number | null>(null);
+  useEffect(() => {
+    setPlaying(!prefersReducedMotion());
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setIndex((value) => (value + 1) % count);
+    }, TESTIMONIAL_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [playing, count, index]);
+  const go = (next: number, towards: number) => {
+    setDirection(towards);
+    setIndex((next + count) % count);
+  };
+  const testimonial = TESTIMONIALS[index] ?? TESTIMONIALS[0];
+  if (!testimonial) return null;
   return (
     <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:py-32" id="testimonials" aria-label="Client testimonials">
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl top-1/3 left-1/2 size-136 \x2dtranslate-x-1/\x32 \x62g-neon-violet/\x312"} aria-hidden="true" />
@@ -1351,90 +1399,60 @@ function ImportedSectionClientTestimonials() {
             <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
             <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
           </svg>
-          <div className="relative min-h-72 sm:min-h-60" aria-live="off" data-site-import-desktop-variant="">
-            <figure className="cursor-grab touch-pan-y active:cursor-grabbing select-none" style={{ opacity: "1", filter: "blur(0px)", transform: "none", touchAction: "pan-y" } as CSSProperties} draggable="false">
+          <div className="relative min-h-72 sm:min-h-60" aria-live={playing ? "off" : "polite"}>
+            <figure
+              key={index}
+              className="d4s-testimonial-in cursor-grab touch-pan-y select-none active:cursor-grabbing"
+              style={{ "--d4s-from": `${direction * 60}px`, touchAction: "pan-y" } as CSSProperties}
+              draggable="false"
+              onPointerDown={(event) => {
+                dragStart.current = event.clientX;
+              }}
+              onPointerUp={(event) => {
+                const start = dragStart.current;
+                dragStart.current = null;
+                if (start === null) return;
+                const offset = event.clientX - start;
+                if (offset < -60) go(index + 1, 1);
+                else if (offset > 60) go(index - 1, -1);
+              }}
+              onPointerCancel={() => {
+                dragStart.current = null;
+              }}
+            >
               <div className="flex gap-1 text-neon-cyan" role="img" aria-label="Rated 5 out of 5">
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
+                {[0, 1, 2, 3, 4].map((star) => (
+                  <Star key={star} className="size-4 fill-current" aria-hidden="true" />
+                ))}
               </div>
-              <blockquote className="mt-6 font-display text-xl leading-snug font-medium text-balance sm:text-3xl">"They are the first agency that made AI search feel like an opportunity. We are now cited in answers our competitors are not."</blockquote>
+              <blockquote className="mt-6 font-display text-xl leading-snug font-medium text-balance sm:text-3xl">"{testimonial.quote}"</blockquote>
               <figcaption className="mt-8 flex items-center gap-4">
-                <span className={"\x62g-gradient-neon flex size-12 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-primary-foreground"}>PS</span>
+                <span className="bg-gradient-neon flex size-12 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-primary-foreground">{testimonial.initials}</span>
                 <span className="min-w-0">
-                  <span className="block font-semibold">Priya Shah</span>
-                  <span className="block text-sm text-muted-foreground">CMO, Vertex Cloud</span>
-                </span>
-              </figcaption>
-            </figure>
-          </div>
-          <div className="relative min-h-72 sm:min-h-60" style={{ "--site-import-responsive-display": "block" } as CSSProperties} aria-live="off" data-site-import-mobile-variant="">
-            <figure className="cursor-grab touch-pan-y active:cursor-grabbing select-none" style={{ opacity: "1", filter: "blur(0px)", transform: "none", touchAction: "pan-y" } as CSSProperties} draggable="false">
-              <div className="flex gap-1 text-neon-cyan" role="img" aria-label="Rated 5 out of 5">
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-                <svg className={"size-4 \x66ill-current"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-                </svg>
-              </div>
-              <blockquote className="mt-6 font-display text-xl leading-snug font-medium text-balance sm:text-3xl">"The forecasting is uncanny. We planned our whole peak season around their keyword model and it landed within four percent."</blockquote>
-              <figcaption className="mt-8 flex items-center gap-4">
-                <span className={"\x62g-gradient-neon flex size-12 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-primary-foreground"}>DR</span>
-                <span className="min-w-0">
-                  <span className="block font-semibold">Daniel Reyes</span>
-                  <span className="block text-sm text-muted-foreground">Head of Growth, Northwind Commerce</span>
+                  <span className="block font-semibold">{testimonial.name}</span>
+                  <span className="block text-sm text-muted-foreground">{testimonial.role}</span>
                 </span>
               </figcaption>
             </figure>
           </div>
           <div className={"relative mt-8 flex flex-wrap items-center justify-between gap-4 \x62order-t \x62order-border pt-6"}>
             <div className="flex items-center gap-1">
-              <button className="flex size-8 items-center justify-center" type="button" aria-label="Show testimonial 1 of 4">
-                <span className={"h-1.5 rounded-full transition-all duration-500 w-2.5 \x62g-muted-foreground/\x340"} />
-              </button>
-              <button className="flex size-8 items-center justify-center" type="button" aria-label="Show testimonial 2 of 4">
-                <span className={"h-1.5 rounded-full transition-all duration-500 w-2.5 \x62g-muted-foreground/\x340"} />
-              </button>
-              <button className="flex size-8 items-center justify-center" type="button" aria-label="Show testimonial 3 of 4" aria-current="true">
-                <span className={"h-1.5 rounded-full transition-all duration-500 \x62g-gradient-neon w-8 \x73hadow-glow-cyan"} />
-              </button>
-              <button className="flex size-8 items-center justify-center" type="button" aria-label="Show testimonial 4 of 4">
-                <span className={"h-1.5 rounded-full transition-all duration-500 w-2.5 \x62g-muted-foreground/\x340"} />
-              </button>
+              {TESTIMONIALS.map((item, dot) => (
+                <button key={item.name} className="flex size-8 items-center justify-center" type="button" aria-label={`Show testimonial ${dot + 1} of ${count}`} aria-current={dot === index ? "true" : undefined} onClick={() => go(dot, dot > index ? 1 : -1)}>
+                  <span className={dot === index ? "h-1.5 rounded-full transition-all duration-500 \x62g-gradient-neon w-8 \x73hadow-glow-cyan" : "h-1.5 rounded-full transition-all duration-500 w-2.5 \x62g-muted-foreground/\x340"} />
+                </button>
+              ))}
             </div>
             <div className="flex items-center gap-2">
-              <button className="glass inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors hover:text-neon-cyan" type="button"><svg className="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></svg>Pause</button>
-              <button className={"glass inline-flex size-11 items-center justify-center rounded-full transition-colors \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan"} type="button" aria-label="Previous testimonial">
-                <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
+              <button className="glass inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors hover:text-neon-cyan" type="button" onClick={() => setPlaying((value) => !value)}>
+                {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+                {playing ? "Pause" : "Play"}
               </button>
-              <button className={"glass inline-flex size-11 items-center justify-center rounded-full transition-colors \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan"} type="button" aria-label="Next testimonial">
-                <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
+              <button className={"glass inline-flex size-11 items-center justify-center rounded-full transition-colors \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan"} type="button" aria-label="Previous testimonial" onClick={() => go(index - 1, -1)}>
+                <ChevronLeft className="size-5" aria-hidden="true" />
+              </button>
+              <button className={"glass inline-flex size-11 items-center justify-center rounded-full transition-colors \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan"} type="button" aria-label="Next testimonial" onClick={() => go(index + 1, 1)}>
+                <ChevronRight className="size-5" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -1639,6 +1657,7 @@ function ImportedSectionClearPlansSeriousReturns() {
 }
 
 function ImportedSectionQuestionsAnswered() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   return (
     <section className="relative px-5 py-24 sm:px-8 lg:py-32" id="faq">
       <div className="mx-auto max-w-3xl">
@@ -1648,56 +1667,22 @@ function ImportedSectionQuestionsAnswered() {
         </div>
         <div className="mt-12">
           <div className={"\x73pace-y-3"}>
-            <div style={{ opacity: "1", transform: "none" }}>
-              <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state="open">
-                <h3 className="flex" data-state="open">
-                  <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-controls="radix-_R_oqn7aq_" aria-expanded="true" data-state="open" id="radix-_R_8qn7aq_">How quickly will we see results?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-                </h3>
-                <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)", transitionDuration: "0s", animationName: "none", "--radix-collapsible-content-height": "72px", "--radix-collapsible-content-width": "718px" } as CSSProperties} data-state="open" id="radix-_R_oqn7aq_" role="region" aria-labelledby="radix-_R_8qn7aq_">
-                  <div className="pt-0 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">Technical fixes often show movement within four to six weeks. Compounding growth in traffic and revenue typically builds from month three onward, and we share a forecast before you commit.</div>
+            {FAQS.map((item, index) => {
+              const open = openIndex === index;
+              const state = open ? "open" : "closed";
+              return (
+                <div key={item.q} style={{ opacity: "1", transform: "none" }}>
+                  <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state={state}>
+                    <h3 className="flex" data-state={state}>
+                      <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-controls={`faq-panel-${index}`} aria-expanded={open} data-state={state} id={`faq-trigger-${index}`} onClick={() => setOpenIndex(open ? null : index)}>{item.q}<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                    </h3>
+                    <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} data-state={state} id={`faq-panel-${index}`} hidden={!open} role="region" aria-labelledby={`faq-trigger-${index}`}>
+                      {open ? <div className="pt-0 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.a}</div> : null}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div style={{ opacity: "1", transform: "none" }}>
-              <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state="closed">
-                <h3 className="flex" data-state="closed">
-                  <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_9an7aq_">How do you use AI in your work?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-                </h3>
-                <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_pan7aq_" hidden role="region" aria-labelledby="radix-_R_9an7aq_" />
-              </div>
-            </div>
-            <div style={{ opacity: "1", transform: "none" }}>
-              <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state="closed">
-                <h3 className="flex" data-state="closed">
-                  <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_9qn7aq_">Will AI-written content hurt our rankings?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-                </h3>
-                <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_pqn7aq_" hidden role="region" aria-labelledby="radix-_R_9qn7aq_" />
-              </div>
-            </div>
-            <div style={{ opacity: "1", transform: "none" }}>
-              <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state="closed">
-                <h3 className="flex" data-state="closed">
-                  <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_aan7aq_">Do you optimise for AI answers as well as classic search?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-                </h3>
-                <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_qan7aq_" hidden role="region" aria-labelledby="radix-_R_aan7aq_" />
-              </div>
-            </div>
-            <div style={{ opacity: "1", transform: "none" }}>
-              <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state="closed">
-                <h3 className="flex" data-state="closed">
-                  <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_aqn7aq_">Is there a minimum contract?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-                </h3>
-                <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_qqn7aq_" hidden role="region" aria-labelledby="radix-_R_aqn7aq_" />
-              </div>
-            </div>
-            <div style={{ opacity: "1", transform: "none" }}>
-              <div className={"glass neon-border relative rounded-2xl \x62order-b-0 px-5 transition-shadow duration-500 \x64ata-[\x73tate=\x6fpen]:\x73hadow-glow-blue sm:px-6"} data-state="closed">
-                <h3 className="flex" data-state="closed">
-                  <button className={"flex flex-1 items-center justify-between cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 py-5 font-display text-base font-medium hover:text-neon-cyan \x68over:\x6eo-underline sm:text-lg [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x74ext-neon-cyan"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_ban7aq_">Can you work alongside our in-house team?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
-                </h3>
-                <div className={"overflow-hidden text-sm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_ran7aq_" hidden role="region" aria-labelledby="radix-_R_ban7aq_" />
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -1706,6 +1691,20 @@ function ImportedSectionQuestionsAnswered() {
 }
 
 function ImportedSectionLetSMapYour() {
+  const [budget, setBudget] = useState(BUDGETS[1] ?? "");
+  const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
+  const [sent, setSent] = useState(false);
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const read = (field: ContactField) => {
+      const value = data.get(field);
+      return typeof value === "string" ? value : "";
+    };
+    const found = validateContact({ name: read("name"), email: read("email"), website: read("website"), message: read("message") });
+    setErrors(found);
+    setSent(Object.keys(found).length === 0);
+  };
   return (
     <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:py-32" id="contact">
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl bottom-[-20%] left-[-10%] size-128 \x62g-neon-cyan/\x312"} aria-hidden="true" />
@@ -1755,7 +1754,7 @@ function ImportedSectionLetSMapYour() {
             </div>
           </div>
         </div>
-        <form className={"glass neon-border relative rounded-3xl p-6 \x73hadow-panel sm:p-9"} style={{ opacity: "1", transform: "none" }} noValidate>
+        <form className={"glass neon-border relative rounded-3xl p-6 \x73hadow-panel sm:p-9"} style={{ opacity: "1", transform: "none" }} noValidate onSubmit={handleSubmit}>
           <p className={"flex items-start gap-2.5 rounded-xl \x62order \x62order-neon-violet/\x330 \x62g-neon-violet/\x310 px-4 py-3 text-sm \x74ext-foreground/\x390"}>
             <svg className="mt-0.5 size-4 shrink-0 text-neon-violet" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -1767,38 +1766,41 @@ function ImportedSectionLetSMapYour() {
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <div className={"\x73pace-y-2"}>
               <label className={"text-sm font-medium leading-none \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70"} htmlFor="name">Your name</label>
-              <input className={"flex w-full \x62order px-3 py-1 \x73hadow-sm \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x66ile:\x74ext-foreground \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 h-12 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base"} id="name" autoComplete="name" placeholder="Alex Morgan" maxLength={100} aria-invalid="false" name="name" />
+              <input className={"flex w-full \x62order px-3 py-1 \x73hadow-sm \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x66ile:\x74ext-foreground \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 h-12 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base"} id="name" autoComplete="name" placeholder="Alex Morgan" maxLength={100} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} name="name" />
+              {errors.name ? <p className="text-sm text-destructive" id="name-error">{errors.name}</p> : null}
             </div>
             <div className={"\x73pace-y-2"}>
               <label className={"text-sm font-medium leading-none \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70"} htmlFor="email">Work email</label>
-              <input className={"flex w-full \x62order px-3 py-1 \x73hadow-sm \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x66ile:\x74ext-foreground \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 h-12 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base"} type="email" id="email" autoComplete="email" placeholder="alex@company.com" maxLength={255} aria-invalid="false" name="email" />
+              <input className={"flex w-full \x62order px-3 py-1 \x73hadow-sm \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x66ile:\x74ext-foreground \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 h-12 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base"} type="email" id="email" autoComplete="email" placeholder="alex@company.com" maxLength={255} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} name="email" />
+              {errors.email ? <p className="text-sm text-destructive" id="email-error">{errors.email}</p> : null}
             </div>
           </div>
           <div className="mt-5">
             <div className={"\x73pace-y-2"}>
               <label className={"text-sm font-medium leading-none \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70"} htmlFor="website">Website (optional)</label>
               <input className={"flex w-full \x62order px-3 py-1 \x73hadow-sm \x66ile:\x62order-0 \x66ile:\x62g-transparent \x66ile:\x74ext-sm \x66ile:\x66ont-medium \x66ile:\x74ext-foreground \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 h-12 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base"} id="website" inputMode="url" autoComplete="url" placeholder="company.com" maxLength={255} name="website" />
+              {errors.website ? <p className="text-sm text-destructive" id="website-error">{errors.website}</p> : null}
             </div>
           </div>
           <fieldset className="mt-5">
             <legend className="text-sm font-medium">Monthly budget</legend>
             <div className="mt-2.5 flex flex-wrap gap-2">
-              <button className={"min-h-11 rounded-full \x62order px-4 text-sm font-medium transition-all duration-300 \x62order-input \x62g-surface/\x370 text-muted-foreground \x68over:\x62order-neon-blue/\x350 hover:text-foreground"} type="button" aria-pressed="false">Under $2k</button>
-              <button className={"min-h-11 rounded-full \x62order px-4 text-sm font-medium transition-all duration-300 \x62order-neon-cyan \x62g-neon-cyan/\x315 text-neon-cyan \x73hadow-glow-cyan"} type="button" aria-pressed="true">$2k – $5k</button>
-              <button className={"min-h-11 rounded-full \x62order px-4 text-sm font-medium transition-all duration-300 \x62order-input \x62g-surface/\x370 text-muted-foreground \x68over:\x62order-neon-blue/\x350 hover:text-foreground"} type="button" aria-pressed="false">$5k – $10k</button>
-              <button className={"min-h-11 rounded-full \x62order px-4 text-sm font-medium transition-all duration-300 \x62order-input \x62g-surface/\x370 text-muted-foreground \x68over:\x62order-neon-blue/\x350 hover:text-foreground"} type="button" aria-pressed="false">$10k+</button>
+              {BUDGETS.map((option) => (
+                <button key={option} className={budget === option ? "min-h-11 rounded-full \x62order px-4 text-sm font-medium transition-all duration-300 \x62order-neon-cyan \x62g-neon-cyan/\x315 text-neon-cyan \x73hadow-glow-cyan" : "min-h-11 rounded-full \x62order px-4 text-sm font-medium transition-all duration-300 \x62order-input \x62g-surface/\x370 text-muted-foreground \x68over:\x62order-neon-blue/\x350 hover:text-foreground"} type="button" aria-pressed={budget === option} onClick={() => setBudget(option)}>{option}</button>
+              ))}
             </div>
           </fieldset>
           <div className="mt-5">
             <div className={"\x73pace-y-2"}>
               <label className={"text-sm font-medium leading-none \x70eer-disabled:\x63ursor-not-allowed \x70eer-disabled:\x6fpacity-70"} htmlFor="message">What would you like to achieve?</label>
-              <textarea className={"flex w-full \x62order px-3 \x73hadow-sm \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base h-auto min-h-32 py-3"} id="message" name="message" rows={5} maxLength={1000} placeholder="We want to grow organic revenue in our main market..." aria-invalid="false" />
+              <textarea className={"flex w-full \x62order px-3 \x73hadow-sm \x66ocus-visible:\x6futline-hidden \x64isabled:\x63ursor-not-allowed disabled:opacity-50 rounded-xl \x62order-input \x62g-surface/\x370 text-base transition-shadow duration-300 \x70laceholder:\x74ext-muted-foreground/\x370 \x68over:\x62order-neon-blue/\x350 \x66ocus-visible:\x62order-neon-cyan \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-neon-cyan/\x330 \x66ocus-visible:\x73hadow-glow-cyan md:text-base h-auto min-h-32 py-3"} id="message" name="message" rows={5} maxLength={1000} placeholder="We want to grow organic revenue in our main market..." aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
+              {errors.message ? <p className="text-sm text-destructive" id="message-error">{errors.message}</p> : null}
             </div>
           </div>
           <span className="inline-flex mt-7 w-full" style={{ transform: "none" }}>
             <button className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-full \x62g-gradient-neon \x61nimate-gradient font-semibold text-primary-foreground \x73hadow-glow-cyan transition-shadow duration-300 \x68over:\x73hadow-glow-violet h-12 px-7 text-base w-full"} type="submit">Request my free audit <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></svg></button>
           </span>
-          <p className="mt-4 min-h-5 text-sm text-neon-cyan" role="status" aria-live="polite" />
+          <p className="mt-4 min-h-5 text-sm text-neon-cyan" role="status" aria-live="polite">{sent ? "Your details look good, but this demo form is not connected yet, so nothing was sent." : ""}</p>
         </form>
       </div>
     </section>
@@ -1867,120 +1869,435 @@ function ImportedFooter() {
   );
 }
 
-function ImportedAsideEditWithLovable() {
+/* ---------- Data and helpers for the interactive parts of the page ---------- */
+
+type Accent = "cyan" | "blue" | "violet";
+
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+const NAV_ITEMS = [
+  { id: "services", label: "Services" },
+  { id: "about", label: "About" },
+  { id: "work", label: "Work" },
+  { id: "process", label: "Process" },
+  { id: "pricing", label: "Pricing" },
+  { id: "faq", label: "FAQ" },
+];
+
+const ACCENT_CLASS: Record<Accent, { text: string; dot: string; glow: string }> = {
+  cyan: { text: "text-neon-cyan", dot: "bg-neon-cyan", glow: "shadow-glow-cyan" },
+  blue: { text: "text-neon-blue", dot: "bg-neon-blue", glow: "shadow-glow-blue" },
+  violet: { text: "text-neon-violet", dot: "bg-neon-violet", glow: "shadow-glow-violet" },
+};
+
+const ACCENT_VAR: Record<Accent, string> = {
+  cyan: "var(--neon-cyan)",
+  blue: "var(--neon-blue)",
+  violet: "var(--neon-violet)",
+};
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+type Metric = {
+  id: string;
+  label: string;
+  total: number;
+  decimals?: number;
+  suffix?: string;
+  delta: string;
+  accent: Accent;
+  series: number[];
+};
+
+const METRICS: [Metric, ...Metric[]] = [
+  { id: "traffic", label: "Organic traffic", total: 86.4, decimals: 1, suffix: "k", delta: "+38% vs last quarter", accent: "cyan", series: [22, 24, 27, 26, 31, 36, 41, 47, 52, 61, 72, 86.4] },
+  { id: "rankings", label: "Top-3 rankings", total: 1284, delta: "+212 this quarter", accent: "blue", series: [410, 455, 470, 540, 610, 690, 760, 850, 930, 1040, 1150, 1284] },
+  { id: "citations", label: "AI citations", total: 342, delta: "+64 this month", accent: "violet", series: [40, 48, 61, 75, 92, 118, 140, 171, 205, 248, 296, 342] },
+];
+
+const CHART_W = 600;
+const CHART_H = 240;
+const CHART_PAD = { top: 18, bottom: 26, x: 10 };
+
+function buildChart(series: number[]) {
+  const max = Math.max(...series);
+  const min = Math.min(...series) * 0.6;
+  const range = max - min || 1;
+  const stepX = (CHART_W - CHART_PAD.x * 2) / Math.max(series.length - 1, 1);
+  const points = series.map((value, index) => ({
+    x: CHART_PAD.x + index * stepX,
+    y: CHART_PAD.top + (1 - (value - min) / range) * (CHART_H - CHART_PAD.top - CHART_PAD.bottom),
+  }));
+  let line = "";
+  points.forEach((point, index) => {
+    const previous = points[index - 1];
+    if (!previous) {
+      line = `M${point.x.toFixed(1)},${point.y.toFixed(1)}`;
+      return;
+    }
+    const mid = ((previous.x + point.x) / 2).toFixed(1);
+    line += ` C${mid},${previous.y.toFixed(1)} ${mid},${point.y.toFixed(1)} ${point.x.toFixed(1)},${point.y.toFixed(1)}`;
+  });
+  return { points, line, area: `${line} L${CHART_W - CHART_PAD.x},${CHART_H} L${CHART_PAD.x},${CHART_H} Z` };
+}
+
+function formatMetric(metric: Metric, value: number) {
+  return `${value.toLocaleString("en-US", { maximumFractionDigits: metric.decimals ?? 0 })}${metric.suffix ?? ""}`;
+}
+
+const FEED_ITEMS = [
+  "Spotted rising demand for “ai overview seo”",
+  "Refreshed 12 articles that were losing clicks",
+  "Fixed 38 crawl errors on product pages",
+  "New citation in an AI answer for “best seo platform”",
+  "Forecast updated: +9% sessions next month",
+  "Earned a link from an industry publication",
+  "Flagged a competitor gaining on 6 keywords",
+];
+const FEED_AGES = ["Just now", "2 min ago", "9 min ago", "24 min ago"];
+const FEED_INTERVAL_MS = 2800;
+
+const PROCESS_STEPS: { icon: LucideIcon; title: string; duration: string; text: string; outputs: string[]; stat: { value: string; label: string } }[] = [
+  { icon: ScanSearch, title: "Neural audit", duration: "Week 1–2", text: "We scan your site, market and competitors to map every gap and opportunity.", outputs: ["Crawl & index map", "Competitor gap report", "Quick-win list"], stat: { value: "400+", label: "checks run on your site" } },
+  { icon: BrainCircuit, title: "Strategy model", duration: "Week 2–3", text: "Forecasts turn findings into a prioritised roadmap with projected revenue impact.", outputs: ["12-month traffic forecast", "Prioritised roadmap", "Revenue projection"], stat: { value: "12 mo", label: "forecast before you commit" } },
+  { icon: Rocket, title: "Launch sprints", duration: "Week 4+", text: "Engineers, editors and PR ship improvements in focused two-week sprints.", outputs: ["Technical fixes shipped", "Content published", "Links earned"], stat: { value: "2 wk", label: "sprint cycles" } },
+  { icon: ChartLine, title: "Learn & scale", duration: "Ongoing", text: "Live data retrains the plan, doubling down on what compounds.", outputs: ["Live dashboard", "Monthly model retrain", "Quarterly forecast review"], stat: { value: "24/7", label: "performance tracking" } },
+];
+
+const TESTIMONIALS = [
+  { quote: "D4S showed us in the first month which pages would move revenue. Twelve months on, organic is our largest sales channel.", name: "Maya Okafor", role: "VP Marketing, Lumen Health", initials: "MO" },
+  { quote: "The forecasting is uncanny. We planned our whole peak season around their keyword model and it landed within four percent.", name: "Daniel Reyes", role: "Head of Growth, Northwind Commerce", initials: "DR" },
+  { quote: "They are the first agency that made AI search feel like an opportunity. We are now cited in answers our competitors are not.", name: "Priya Shah", role: "CMO, Vertex Cloud", initials: "PS" },
+  { quote: "Clear reporting, fast sprints and a team that actually understands engineering constraints. It feels like an in-house squad.", name: "Tomas Lindqvist", role: "Founder, Arcline Studio", initials: "TL" },
+];
+const TESTIMONIAL_INTERVAL_MS = 6500;
+
+const FAQS = [
+  { q: "How quickly will we see results?", a: "Technical fixes often show movement within four to six weeks. Compounding growth in traffic and revenue typically builds from month three onward, and we share a forecast before you commit." },
+  { q: "How do you use AI in your work?", a: "AI handles analysis at a scale people cannot: clustering keywords, forecasting demand, spotting technical issues and drafting briefs. Strategists and editors review and approve everything before it ships." },
+  { q: "Will AI-written content hurt our rankings?", a: "Search engines reward helpful, original content regardless of how it was drafted. Every piece we publish is fact-checked, edited by a subject specialist and written in your brand voice." },
+  { q: "Do you optimise for AI answers as well as classic search?", a: "Yes. We track how often your brand is cited in AI answers and overviews, and structure content, entities and authority signals to increase that share." },
+  { q: "Is there a minimum contract?", a: "Engagements start with a three-month term so the work has time to compound. After that, plans run month to month with thirty days' notice." },
+  { q: "Can you work alongside our in-house team?", a: "Absolutely. Many clients have marketers or developers in-house. We plug into your tools, share one backlog and hand over documentation for everything we build." },
+];
+
+const BUDGETS = ["Under $2k", "$2k – $5k", "$5k – $10k", "$10k+"];
+
+type ContactField = "name" | "email" | "website" | "message";
+
+function validateContact(values: Record<ContactField, string>) {
+  const errors: Partial<Record<ContactField, string>> = {};
+  const name = values.name.trim();
+  const email = values.email.trim();
+  const message = values.message.trim();
+  if (name.length < 1) errors.name = "Please enter your name.";
+  else if (name.length > 100) errors.name = "Name is too long.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 255) errors.email = "Please enter a valid email address.";
+  if (values.website.trim().length > 255) errors.website = "Website is too long.";
+  if (message.length < 10) errors.message = "Tell us a little more (at least 10 characters).";
+  else if (message.length > 1000) errors.message = "Please keep it under 1000 characters.";
+  return errors;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* ---------- Page-wide effects ---------- */
+
+function ScrollProgressBar() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return <div className={"\x62g-gradient-neon fixed \x69nset-x-0 top-0 z-60 h-0.5 \x6frigin-left \x73hadow-glow-cyan"} style={{ transform: `scaleX(${progress})`, transition: "transform 0.15s linear" }} aria-hidden="true" />;
+}
+
+function CursorRing() {
+  const [cursor, setCursor] = useState<{ x: number; y: number; hot: boolean } | null>(null);
+  useEffect(() => {
+    if (prefersReducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const move = (event: PointerEvent) => {
+      const target = event.target instanceof Element ? event.target : null;
+      setCursor({ x: event.clientX, y: event.clientY, hot: !!target?.closest("a, button, input, textarea, [role='button']") });
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+  if (!cursor) return null;
   return (
-    <aside className="[will-change:transform,opacity]" id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable"><a aria-label="Edit with Lovable" href="https://lovable.dev/projects/7823e668-6b98-449f-90fd-e63d0f896aa7?utm_source=lovable-badge" id="lovable-badge-cta" rel="noopener nofollow" target="_blank">{"\n\t\t"}<span id="lovable-badge-text">Edit with</span>{"\n\t\t"}<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">{"\n  "}<path fill="#FCFBF8" fillRule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clipRule="evenodd" />{"\n  "}<path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z" />{"\n  "}<path fill="url(#a)" fillRule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clipRule="evenodd" />{"\n  "}<defs><radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse"><stop offset=".106" stopColor="#FE7B02" /><stop offset=".394" stopColor="#FE3F21" /><stop offset=".608" stopColor="#F858BC" /><stop offset=".929" stopColor="#575ECF" /></radialGradient></defs>{"\n"}</svg>{"\n\n"}</span>{"\n\t"}</a><span id="lovable-badge-divider" aria-hidden="true" /><button id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">{"\n\t\t"}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">{"\n\t\t\t"}<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z" />{"\n\t\t"}</svg>{"\n\t"}</button></aside>
+    <div className="pointer-events-none fixed top-0 left-0 z-70" style={{ transform: `translateX(${cursor.x}px) translateY(${cursor.y}px)`, transition: "transform 0.12s ease-out" }} aria-hidden="true">
+      <div className={"-mt-4 -ml-4 size-8 rounded-full \x62order \x62order-neon-cyan \x73hadow-glow-cyan"} style={{ transform: `scale(${cursor.hot ? 1.9 : 1})`, opacity: cursor.hot ? 0.9 : 0.55, transition: "transform 0.25s ease-out, opacity 0.25s ease-out" }} />
+    </div>
   );
 }
 
+type Curtain = { label: string; phase: "in" | "out" };
+const CURTAIN_STRIPS = [0, 1, 2, 3, 4];
+const CURTAIN_HOLD_MS = 620;
+const CURTAIN_EXIT_MS = 680;
 
-function useImportedLayout() {
+/** In-page links play a short curtain transition before jumping to their section. */
+function useCurtainNavigation() {
+  const [curtain, setCurtain] = useState<Curtain | null>(null);
+  const busy = useRef(false);
+  const run = useRef(0);
+  const timers = useRef<number[]>([]);
   useEffect(() => {
-    const scrollingAreas = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-root]"));
-    const scrollTop = () =>
-      scrollingAreas.find(
-        (node) =>
-          node.clientHeight > 0 &&
-          node.scrollHeight > node.clientHeight &&
-          /^(auto|scroll)$/.test(getComputedStyle(node).overflowY),
-      )?.scrollTop ?? window.scrollY;
-    const scrollHeaders = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-header]"))
-      .slice(0, 128)
-      .flatMap((node) => {
-        try {
-          const states = JSON.parse(node.dataset["siteImportScrollHeader"] || "{}");
-          if (!states || typeof states !== "object") return [];
-          for (const key of ["desktop", "mobile"]) {
-            const state = states[key];
-            if (
-              !state ||
-              !Array.isArray(state.added) ||
-              !Array.isArray(state.removed) ||
-              state.added.length + state.removed.length > 32
-            )
-              delete states[key];
-          }
-          return [
-            {
-              node,
-              states,
-              original: new Set(node.classList),
-              originalFill: node.getAttribute("fill"),
-              transform: node.style.getPropertyValue("transform"),
-              priority: node.style.getPropertyPriority("transform"),
-            },
-          ];
-        } catch {
-          return [];
+    const pending = timers.current;
+    return () => pending.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+
+  const handleAnchorClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (prefersReducedMotion()) return;
+    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
+    const id = link?.getAttribute("href")?.slice(1);
+    const section = id ? document.getElementById(id) : null;
+    if (!id || !section) return;
+    event.preventDefault();
+    if (busy.current) return;
+    busy.current = true;
+    const current = ++run.current;
+    setCurtain({ label: NAV_ITEMS.find((item) => item.id === id)?.label ?? (id === "contact" ? "Contact" : "D4S"), phase: "in" });
+    timers.current.push(
+      window.setTimeout(() => {
+        section.scrollIntoView({ behavior: "instant", block: "start" });
+        window.history.pushState(null, "", `#${id}`);
+        if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+        section.focus({ preventScroll: true });
+        setCurtain((value) => (value ? { ...value, phase: "out" } : value));
+        busy.current = false;
+        timers.current.push(
+          window.setTimeout(() => {
+            if (run.current === current) setCurtain(null);
+          }, CURTAIN_EXIT_MS),
+        );
+      }, CURTAIN_HOLD_MS),
+    );
+  };
+
+  return { curtain, handleAnchorClick };
+}
+
+function CurtainOverlay({ curtain }: { curtain: Curtain | null }) {
+  if (!curtain) return null;
+  const leaving = curtain.phase === "out";
+  return (
+    <div className="pointer-events-none fixed inset-0 z-90 flex" aria-hidden="true">
+      {CURTAIN_STRIPS.map((strip) => (
+        <span
+          key={strip}
+          className="relative h-full flex-1 bg-surface"
+          style={{
+            transformOrigin: leaving ? "center top" : "center bottom",
+            animation: leaving
+              ? `d4s-curtain-out 0.45s ${EASE} ${strip * 0.045}s both`
+              : `d4s-curtain-in 0.4s ${EASE} ${strip * 0.045}s both`,
+          }}
+        >
+          <span className="bg-gradient-neon absolute inset-x-0 top-0 h-0.5 shadow-glow-cyan" />
+          <span className="bg-gradient-neon absolute inset-x-0 bottom-0 h-0.5 shadow-glow-violet" />
+        </span>
+      ))}
+      <p
+        className="text-gradient absolute inset-0 flex items-center justify-center font-display text-4xl font-semibold sm:text-6xl"
+        style={{ animation: leaving ? "d4s-curtain-label-out 0.2s ease-out both" : `d4s-curtain-label-in 0.35s ${EASE} 0.22s both` }}
+      >
+        {curtain.label}
+      </p>
+    </div>
+  );
+}
+
+/** Rotating 3D network of points behind the hero, drawn on a canvas. */
+function HeroNetworkCanvas({ className, density = 1 }: { className?: string; density?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const colors = ["--neon-cyan", "--neon-blue", "--neon-violet"].map((name) => rootStyle.getPropertyValue(name).trim());
+    const reduced = prefersReducedMotion();
+    const pointer = { x: -9999, y: -9999, active: false };
+    const FOCAL = 2.6;
+    const REACH = 170;
+    let width = 0;
+    let height = 0;
+    let nodes: { x: number; y: number; z: number; r: number; c: number }[] = [];
+    let edges: [number, number][] = [];
+    let pulses: { edge: number; t: number; speed: number }[] = [];
+    let projected: { x: number; y: number; s: number; depth: number }[] = [];
+    let spin = 0.6;
+    let yaw = 0;
+    let pitch = 0.18;
+    let frame = 0;
+    let visible = true;
+
+    const build = () => {
+      const count = Math.max(34, Math.min(120, Math.round(((width * height) / 11000) * density)));
+      nodes = Array.from({ length: count }, () => {
+        const y = Math.random() * 2 - 1;
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 0.45 + Math.random() * 0.55;
+        const ring = Math.sqrt(1 - y * y);
+        return { x: Math.cos(angle) * ring * radius, y: y * radius, z: Math.sin(angle) * ring * radius, r: 1.1 + Math.random() * 1.7, c: Math.floor(Math.random() * colors.length) };
+      });
+      const seen = new Set<string>();
+      edges = [];
+      nodes.forEach((node, index) => {
+        const nearest = nodes
+          .map((other, j) => ({ j, d: Math.hypot(node.x - other.x, node.y - other.y, node.z - other.z) }))
+          .filter((entry) => entry.j !== index && entry.d < 0.62)
+          .sort((a, b) => a.d - b.d)
+          .slice(0, 3);
+        for (const entry of nearest) {
+          const key = index < entry.j ? `${index}-${entry.j}` : `${entry.j}-${index}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          edges.push([index, entry.j]);
         }
       });
-    function syncScrollHeaders(reset = false) {
-      for (const { node, states, original, originalFill, transform, priority } of scrollHeaders) {
-        if (!reset && node.getAttribute("data-import-menu-open") === "true") continue;
-        const state = states[innerWidth < 768 ? "mobile" : "desktop"];
-        if ([states.desktop, states.mobile].some((entry) => entry && Object.hasOwn(entry, "fill"))) {
-          if (originalFill === null) node.removeAttribute("fill");
-          else node.setAttribute("fill", originalFill);
-        }
-        if (states.desktop?.transform || states.mobile?.transform) {
-          if (transform) node.style.setProperty("transform", transform, priority);
-          else node.style.removeProperty("transform");
-        }
-        for (const value of [states.desktop, states.mobile].filter(Boolean) as {
-          added: string[];
-          removed: string[];
-        }[]) {
-          for (const token of [...(value.added || []), ...(value.removed || [])]) {
-            if (typeof token !== "string" || !token || /\s/.test(token)) continue;
-            node.classList.toggle(token, original.has(token));
+      pulses = Array.from({ length: Math.min(edges.length, Math.round(count / 5)) }, () => ({ edge: Math.floor(Math.random() * edges.length), t: Math.random(), speed: 0.006 + Math.random() * 0.01 }));
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const cx = width / 2;
+      const cy = height * 0.46;
+      const spreadX = Math.max(width * 0.6, 320);
+      const spreadY = Math.max(height * 0.52, 260);
+      if (!reduced) {
+        spin += 0.0016;
+        const targetYaw = pointer.active ? (pointer.x / width - 0.5) * 0.9 : 0;
+        const targetPitch = pointer.active ? 0.18 + (pointer.y / height - 0.5) * 0.5 : 0.18;
+        yaw += (targetYaw - yaw) * 0.04;
+        pitch += (targetPitch - pitch) * 0.04;
+      }
+      const turn = spin + yaw;
+      const cosT = Math.cos(turn);
+      const sinT = Math.sin(turn);
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+      projected = nodes.map((node) => {
+        const x = node.x * cosT + node.z * sinT;
+        const z = node.z * cosT - node.x * sinT;
+        const y = node.y * cosP - z * sinP;
+        const depthZ = z * cosP + node.y * sinP;
+        const scale = FOCAL / (FOCAL + depthZ);
+        return { x: cx + x * scale * spreadX, y: cy + y * scale * spreadY, s: scale, depth: (1 - depthZ) / 2 };
+      });
+      ctx.lineWidth = 1;
+      for (const [from, to] of edges) {
+        const a = projected[from];
+        const b = projected[to];
+        const node = nodes[from];
+        if (!a || !b || !node) continue;
+        ctx.globalAlpha = 0.07 + ((a.depth + b.depth) / 2) * 0.3;
+        ctx.strokeStyle = colors[node.c] ?? "";
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      for (const pulse of pulses) {
+        if (!reduced) {
+          pulse.t += pulse.speed;
+          if (pulse.t > 1) {
+            pulse.t = 0;
+            pulse.edge = Math.floor(Math.random() * edges.length);
           }
         }
-        if (reset || !state || !Number.isFinite(state.threshold) || scrollTop() < state.threshold) continue;
-        let until = state.until;
-        if (
-          typeof state.untilAnchor === "string" &&
-          /^\d$/.test(state.untilAnchor) &&
-          Number.isFinite(state.untilProgress) &&
-          Math.abs(state.untilProgress) <= 2
-        ) {
-          const anchor = document.querySelector<HTMLElement>(
-            '[data-site-import-header-end="' + state.untilAnchor + '"]',
-          );
-          if (anchor) until = anchor.getBoundingClientRect().top + scrollTop() + innerHeight * state.untilProgress;
-        }
-        if (Number.isFinite(until) && scrollTop() >= until) continue;
-        if (state.fill === null) node.removeAttribute("fill");
-        else if (typeof state.fill === "string" && state.fill.length <= 256 && !/url\(/i.test(state.fill))
-          node.setAttribute("fill", state.fill);
-        if (
-          typeof state.transform === "string" &&
-          state.transform.length <= 128 &&
-          CSS.supports("transform", state.transform)
-        )
-          node.style.setProperty("transform", state.transform, "important");
-        for (const token of state.added || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.add(token);
-        for (const token of state.removed || [])
-          if (typeof token === "string" && token && !/\s/.test(token)) node.classList.remove(token);
+        const edge = edges[pulse.edge];
+        if (!edge) continue;
+        const a = projected[edge[0]];
+        const b = projected[edge[1]];
+        if (!a || !b) continue;
+        const depth = a.depth + (b.depth - a.depth) * pulse.t;
+        ctx.globalAlpha = 0.35 + depth * 0.6;
+        ctx.fillStyle = colors[0] ?? "";
+        ctx.beginPath();
+        ctx.arc(a.x + (b.x - a.x) * pulse.t, a.y + (b.y - a.y) * pulse.t, 1.2 + depth * 1.4, 0, Math.PI * 2);
+        ctx.fill();
       }
-    }
-    const handleScroll = () => {
-      syncScrollHeaders();
+      projected.forEach((point, index) => {
+        const node = nodes[index];
+        if (!node) return;
+        const distance = Math.hypot(point.x - pointer.x, point.y - pointer.y);
+        const pull = distance < REACH ? 1 - distance / REACH : 0;
+        if (pull > 0) {
+          ctx.globalAlpha = pull * 0.7;
+          ctx.strokeStyle = colors[0] ?? "";
+          ctx.beginPath();
+          ctx.moveTo(point.x, point.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+        const radius = node.r * point.s * (1 + pull * 0.9);
+        ctx.fillStyle = colors[node.c] ?? "";
+        ctx.globalAlpha = 0.05 + point.depth * 0.16;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, radius * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.25 + point.depth * 0.75;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
     };
-    function resizeSummaries() {
-      syncScrollHeaders();
-    }
-    document.addEventListener("load", handleScroll, true);
-    resizeSummaries();
-    const parallaxFrame = requestAnimationFrame(handleScroll);
-    window.addEventListener("resize", resizeSummaries);
-    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
+
+    const loop = () => {
+      draw();
+      if (visible && !reduced) frame = requestAnimationFrame(loop);
+    };
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      build();
+      if (reduced) draw();
+    };
+    const move = (event: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      pointer.active = event.pointerType === "mouse" && pointer.y > -100 && pointer.y < rect.height + 100;
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      const now = entry?.isIntersecting ?? true;
+      if (now && !visible && !reduced) {
+        visible = true;
+        frame = requestAnimationFrame(loop);
+      }
+      visible = now;
+    });
+    resize();
+    observer.observe(canvas);
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", move, { passive: true });
+    if (!reduced) frame = requestAnimationFrame(loop);
     return () => {
-      cancelAnimationFrame(parallaxFrame);
-      syncScrollHeaders(true);
-      document.removeEventListener("load", handleScroll, true);
-      window.removeEventListener("resize", resizeSummaries);
-      document.removeEventListener("scroll", handleScroll, true);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", move);
     };
-  }, []);
+  }, [density]);
+  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none size-full${className ? ` ${className}` : ""}`} />;
 }
