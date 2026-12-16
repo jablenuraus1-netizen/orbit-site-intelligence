@@ -1,0 +1,873 @@
+[
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "page load at top",
+  "expected": "hero visible, header transparent, animated network canvas",
+  "observed": {
+   "headerGlass": false,
+   "activeNav": "FAQ",
+   "canvas": null,
+   "heroImgFallback": true,
+   "progress": "scaleX(0)",
+   "maxY": 14346
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_00_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero network animation",
+  "expected": "canvas redraws continuously",
+  "observed": "no canvas (static image)",
+  "status": "failed",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section top",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "top",
+   "heading": "Outrank tomorrow with AI-powered SEO",
+   "sourceTop": 0,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "e-assets/280991093d19f005.webp",
+     true
+    ]
+   ],
+   "height": 798,
+   "textLen": 533,
+   "headerGlass": false,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_01_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section Results in numbers",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "Results in numbers",
+   "heading": "",
+   "sourceTop": 798,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 291,
+   "textLen": 261,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_02_stats.jpg",
+  "status": "pass",
+  "scrollY": 1436
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section services",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "services",
+   "heading": "Six systems. One growth engine.",
+   "sourceTop": 1089,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1689,
+   "textLen": 1578,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_03_services.jpg",
+  "status": "pass",
+  "scrollY": 1009
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section platform",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "platform",
+   "heading": "Watch your growth as it happens",
+   "sourceTop": 2778,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1370,
+   "textLen": 936,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_04_platform.jpg",
+  "status": "pass",
+  "scrollY": 2698
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section about",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "about",
+   "heading": "Strategists who think in data and neurons",
+   "sourceTop": 4148,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "e-assets/373a84cb1a6f7fa3.webp",
+     true
+    ]
+   ],
+   "height": 1005,
+   "textLen": 717,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_05_about.jpg",
+  "status": "pass",
+  "scrollY": 4068
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section work",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "work",
+   "heading": "Proof, measured in compounding growth",
+   "sourceTop": 5152,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "e-assets/a3da2358305e7eb3.webp",
+     true
+    ],
+    [
+     "e-assets/67cfb508a5d5cf9f.webp",
+     true
+    ],
+    [
+     "e-assets/53cf7b3d753c18a3.webp",
+     true
+    ]
+   ],
+   "height": 1215,
+   "textLen": 921,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_06_work.jpg",
+  "status": "pass",
+  "scrollY": 5072
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section why",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "why",
+   "heading": "Built different from a traditional agency",
+   "sourceTop": 6367,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 934,
+   "textLen": 726,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_07_why.jpg",
+  "status": "pass",
+  "scrollY": 6287
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section process",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "process",
+   "heading": "From first scan to scaled growth in four steps",
+   "sourceTop": 7301,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 4680,
+   "textLen": 867,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_08_process.jpg",
+  "status": "pass",
+  "scrollY": 7221
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section testimonials",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "testimonials",
+   "heading": "Trusted by teams who measure everything",
+   "sourceTop": 11981,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 891,
+   "textLen": 218,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_09_testimonials.jpg",
+  "status": "pass",
+  "scrollY": 11901
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section pricing",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "pricing",
+   "heading": "Clear plans. Serious returns.",
+   "sourceTop": 12872,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1020,
+   "textLen": 886,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_10_pricing.jpg",
+  "status": "pass",
+  "scrollY": 12792
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section faq",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "faq",
+   "heading": "Questions, answered",
+   "sourceTop": 13892,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 944,
+   "textLen": 450,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_11_faq.jpg",
+  "status": "pass",
+  "scrollY": 13812
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section contact",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "contact",
+   "heading": "Let's map your search advantage",
+   "sourceTop": 14836,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 980,
+   "textLen": 467,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_12_contact.jpg",
+  "status": "pass",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to bottom",
+  "expected": "footer reached, progress bar full, header glass",
+  "observed": {
+   "scrollY": 14346,
+   "maxY": 14346,
+   "progress": "scaleX(0)",
+   "headerGlass": true
+  },
+  "screenshot": ".site-import/observations/preview_before/desktop_90_bottom.jpg",
+  "status": "pass",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "footer: Back to top",
+  "expected": "scrolls to top, hash #top, header transparent again",
+  "observed": {
+   "hash": "#top",
+   "scrollY": 2,
+   "headerGlass": false
+  },
+  "status": "pass",
+  "scrollY": 2
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "desktop nav: Services",
+  "expected": "curtain transition then #services at top, nav item active",
+  "status": "failed",
+  "error": "Locator expected to have text 'Services'",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_desktop_nav_services.jpg",
+  "scrollY": 1001
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "desktop nav: Pricing",
+  "expected": "curtain transition then #pricing at top, nav item active",
+  "status": "failed",
+  "error": "Locator expected to have text 'Pricing'",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_desktop_nav_pricing.jpg",
+  "scrollY": 12784
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "header CTA: Book a strategy call",
+  "expected": "goes to #contact",
+  "status": "failed",
+  "error": "Page.wait_for_function: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_header_cta_book_a_strategy_call.jpg",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero CTA: See client results",
+  "expected": "goes to #work",
+  "observed": {
+   "heroLinks": [
+    [
+     "Get your free AI audit",
+     "#contact"
+    ],
+    [
+     "See client results",
+     "#work"
+    ]
+   ],
+   "hash": "#work"
+  },
+  "status": "pass",
+  "scrollY": 5017
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "dashboard metric tabs",
+  "expected": "pressed tab, heading, total, delta and chart change",
+  "status": "failed",
+  "error": "Locator expected to have attribute 'true'",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_dashboard_metric_tabs.jpg",
+  "scrollY": 2519
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "model activity feed + Pause feed",
+  "expected": "feed advances every ~2.8s; button toggles Pause feed/Play feed",
+  "status": "failed",
+  "error": "Page.wait_for_function: Timeout 8000ms exceeded.",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_model_activity_feed_pause_feed.jpg",
+  "scrollY": 2519
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "testimonials: pause, dots, next, previous",
+  "expected": "quote/name change, wraps around, active dot follows, Pause becomes Play",
+  "status": "failed",
+  "error": "Locator expected to be visible",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_testimonials_pause_dots_next_previous.jpg",
+  "scrollY": 11482
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "FAQ accordion",
+  "expected": "opening item 2 shows its answer and closes item 1; clicking again collapses",
+  "status": "failed",
+  "error": "Locator expected to have attribute 'true'",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_faq_accordion.jpg",
+  "scrollY": 13420
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "contact: monthly budget chips",
+  "expected": "one chip pressed at a time",
+  "status": "failed",
+  "error": "Locator expected to have attribute 'true'",
+  "screenshot": ".site-import/observations/preview_before/desktop_FAIL_contact_monthly_budget_chips.jpg",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "contact form submit",
+  "expected": "per source code: inline validation messages; valid input shows a 'not connected' notice, nothing sent",
+  "status": "not exercised on source (no submissions)"
+ },
+ {
+  "viewport": "desktop",
+  "pageErrors": []
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "page load at top",
+  "expected": "hero visible, header transparent, animated network canvas",
+  "observed": {
+   "headerGlass": false,
+   "activeNav": "FAQ",
+   "canvas": null,
+   "heroImgFallback": true,
+   "progress": "scaleX(0)",
+   "maxY": 19425
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_00_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero network animation",
+  "expected": "canvas redraws continuously",
+  "observed": "no canvas (static image)",
+  "status": "failed",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section top",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "top",
+   "heading": "Outrank tomorrow with AI-powered SEO",
+   "sourceTop": 0,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "e-assets/280991093d19f005.webp",
+     true
+    ]
+   ],
+   "height": 1191,
+   "textLen": 480,
+   "headerGlass": false,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_01_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section Results in numbers",
+  "expected": "section visible with text and media",
+  "status": "failed",
+  "error": "Page.wait_for_function: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_wheel_to_section_results_in_numbers.jpg",
+  "scrollY": 2011
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section services",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "services",
+   "heading": "Six systems. One growth engine.",
+   "sourceTop": 1657,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 3319,
+   "textLen": 1578,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_03_services.jpg",
+  "status": "pass",
+  "scrollY": 1577
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section platform",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "platform",
+   "heading": "Watch your growth as it happens",
+   "sourceTop": 4976,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1996,
+   "textLen": 912,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_04_platform.jpg",
+  "status": "pass",
+  "scrollY": 4896
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section about",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "about",
+   "heading": "Strategists who think in data and neurons",
+   "sourceTop": 6972,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "e-assets/373a84cb1a6f7fa3.webp",
+     true
+    ]
+   ],
+   "height": 1377,
+   "textLen": 717,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_05_about.jpg",
+  "status": "pass",
+  "scrollY": 6892
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section work",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "work",
+   "heading": "Proof, measured in compounding growth",
+   "sourceTop": 8349,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "e-assets/a3da2358305e7eb3.webp",
+     true
+    ],
+    [
+     "e-assets/67cfb508a5d5cf9f.webp",
+     true
+    ],
+    [
+     "e-assets/53cf7b3d753c18a3.webp",
+     true
+    ]
+   ],
+   "height": 2501,
+   "textLen": 921,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_06_work.jpg",
+  "status": "pass",
+  "scrollY": 8269
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section why",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "why",
+   "heading": "Built different from a traditional agency",
+   "sourceTop": 10851,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1772,
+   "textLen": 726,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_07_why.jpg",
+  "status": "pass",
+  "scrollY": 10771
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section process",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "process",
+   "heading": "From first scan to scaled growth in four steps",
+   "sourceTop": 12623,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1589,
+   "textLen": 921,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_08_process.jpg",
+  "status": "pass",
+  "scrollY": 12543
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section testimonials",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "testimonials",
+   "heading": "Trusted by teams who measure everything",
+   "sourceTop": 14212,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 855,
+   "textLen": 235,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_09_testimonials.jpg",
+  "status": "pass",
+  "scrollY": 14132
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section pricing",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "pricing",
+   "heading": "Clear plans. Serious returns.",
+   "sourceTop": 15067,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 2059,
+   "textLen": 886,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_10_pricing.jpg",
+  "status": "pass",
+  "scrollY": 14987
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section faq",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "faq",
+   "heading": "Questions, answered",
+   "sourceTop": 17125,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 978,
+   "textLen": 450,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_11_faq.jpg",
+  "status": "pass",
+  "scrollY": 17045
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section contact",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "contact",
+   "heading": "Let's map your search advantage",
+   "sourceTop": 18103,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1594,
+   "textLen": 467,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_12_contact.jpg",
+  "status": "pass",
+  "scrollY": 18023
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to bottom",
+  "expected": "footer reached, progress bar full, header glass",
+  "observed": {
+   "scrollY": 19425,
+   "maxY": 19425,
+   "progress": "scaleX(0)",
+   "headerGlass": true
+  },
+  "screenshot": ".site-import/observations/preview_before/phone_90_bottom.jpg",
+  "status": "pass",
+  "scrollY": 19425
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "footer: Back to top",
+  "expected": "scrolls to top, hash #top, header transparent again",
+  "observed": {
+   "hash": "#top",
+   "scrollY": 3,
+   "headerGlass": false
+  },
+  "status": "pass",
+  "scrollY": 3
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "phone menu: open",
+  "expected": "inline panel with 6 links + CTA, button becomes Close menu",
+  "status": "failed",
+  "error": "Locator expected to be visible",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_phone_menu_open.jpg",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "phone menu: Pricing link",
+  "expected": "menu closes, goes to #pricing",
+  "status": "failed",
+  "error": "Locator.click: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_phone_menu_pricing_link.jpg",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "phone menu: close button",
+  "expected": "menu closes, button back to Open menu",
+  "status": "failed",
+  "error": "Locator expected to be visible",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_phone_menu_close_button.jpg",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero CTA: See client results",
+  "expected": "goes to #work",
+  "observed": {
+   "heroLinks": [
+    [
+     "Get your free AI audit",
+     "#contact"
+    ],
+    [
+     "See client results",
+     "#work"
+    ]
+   ],
+   "hash": "#work"
+  },
+  "status": "pass",
+  "scrollY": 8207
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "dashboard metric tabs",
+  "expected": "pressed tab, heading, total, delta and chart change",
+  "status": "failed",
+  "error": "Locator expected to have attribute 'true'",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_dashboard_metric_tabs.jpg",
+  "scrollY": 5061
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "model activity feed + Pause feed",
+  "expected": "feed advances every ~2.8s; button toggles Pause feed/Play feed",
+  "status": "failed",
+  "error": "Page.wait_for_function: Timeout 8000ms exceeded.",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_model_activity_feed_pause_feed.jpg",
+  "scrollY": 6167
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "testimonials: pause, dots, next, previous",
+  "expected": "quote/name change, wraps around, active dot follows, Pause becomes Play",
+  "status": "failed",
+  "error": "Locator expected to be visible",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_testimonials_pause_dots_next_previous.jpg",
+  "scrollY": 14173
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "FAQ accordion",
+  "expected": "opening item 2 shows its answer and closes item 1; clicking again collapses",
+  "status": "failed",
+  "error": "Locator expected to have attribute 'true'",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_faq_accordion.jpg",
+  "scrollY": 17148
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "contact: monthly budget chips",
+  "expected": "one chip pressed at a time",
+  "status": "failed",
+  "error": "Locator expected to have attribute 'true'",
+  "screenshot": ".site-import/observations/preview_before/phone_FAIL_contact_monthly_budget_chips.jpg",
+  "scrollY": 18789
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "contact form submit",
+  "expected": "per source code: inline validation messages; valid input shows a 'not connected' notice, nothing sent",
+  "status": "not exercised on source (no submissions)"
+ },
+ {
+  "viewport": "phone",
+  "pageErrors": []
+ }
+]
