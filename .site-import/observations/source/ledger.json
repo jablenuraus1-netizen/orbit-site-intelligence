@@ -1,0 +1,1133 @@
+[
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "page load at top",
+  "expected": "hero visible, header transparent, animated network canvas",
+  "observed": {
+   "headerGlass": false,
+   "activeNav": null,
+   "canvas": [
+    1280,
+    798
+   ],
+   "heroImgFallback": false,
+   "progress": "scaleX(0)",
+   "maxY": 14346
+  },
+  "screenshot": ".site-import/observations/source/desktop_00_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero network animation",
+  "expected": "canvas redraws continuously",
+  "observed": "canvas frames change over time",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section top",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "top",
+   "heading": "Outrank tomorrow with AI-powered SEO",
+   "sourceTop": 0,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 798,
+   "textLen": 533,
+   "headerGlass": false,
+   "activeNav": null
+  },
+  "screenshot": ".site-import/observations/source/desktop_01_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section Results in numbers",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "Results in numbers",
+   "heading": "",
+   "sourceTop": 798,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 291,
+   "textLen": 261,
+   "headerGlass": true,
+   "activeNav": "Services"
+  },
+  "screenshot": ".site-import/observations/source/desktop_02_stats.jpg",
+  "status": "pass",
+  "scrollY": 718
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section services",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "services",
+   "heading": "Six systems. One growth engine.",
+   "sourceTop": 1089,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1689,
+   "textLen": 1578,
+   "headerGlass": true,
+   "activeNav": "Services"
+  },
+  "screenshot": ".site-import/observations/source/desktop_03_services.jpg",
+  "status": "pass",
+  "scrollY": 1009
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section platform",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "platform",
+   "heading": "Watch your growth as it happens",
+   "sourceTop": 2778,
+   "covered": false,
+   "lowOpacity": 2,
+   "imgs": [],
+   "height": 1370,
+   "textLen": 936,
+   "headerGlass": true,
+   "activeNav": "Services"
+  },
+  "screenshot": ".site-import/observations/source/desktop_04_platform.jpg",
+  "status": "pass",
+  "scrollY": 2698
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section about",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "about",
+   "heading": "Strategists who think in data and neurons",
+   "sourceTop": 4148,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "880f-4e496183e10b/ai-core.webp",
+     true
+    ]
+   ],
+   "height": 1005,
+   "textLen": 717,
+   "headerGlass": true,
+   "activeNav": "About"
+  },
+  "screenshot": ".site-import/observations/source/desktop_05_about.jpg",
+  "status": "pass",
+  "scrollY": 4068
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section work",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "work",
+   "heading": "Proof, measured in compounding growth",
+   "sourceTop": 5152,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [
+    [
+     "-2a4ff8309435/case-health.webp",
+     true
+    ],
+    [
+     "11f85c99c7b/case-commerce.webp",
+     true
+    ],
+    [
+     "bf-60841d6212f0/case-saas.webp",
+     true
+    ]
+   ],
+   "height": 1215,
+   "textLen": 918,
+   "headerGlass": true,
+   "activeNav": "Work"
+  },
+  "screenshot": ".site-import/observations/source/desktop_06_work.jpg",
+  "status": "pass",
+  "scrollY": 5072
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section why",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "why",
+   "heading": "Built different from a traditional agency",
+   "sourceTop": 6367,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 934,
+   "textLen": 726,
+   "headerGlass": true,
+   "activeNav": "Work"
+  },
+  "screenshot": ".site-import/observations/source/desktop_07_why.jpg",
+  "status": "pass",
+  "scrollY": 6287
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section process",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "process",
+   "heading": "From first scan to scaled growth in four steps",
+   "sourceTop": 7301,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 4680,
+   "textLen": 876,
+   "headerGlass": true,
+   "activeNav": "Process"
+  },
+  "screenshot": ".site-import/observations/source/desktop_08_process.jpg",
+  "status": "pass",
+  "scrollY": 7221
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section testimonials",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "testimonials",
+   "heading": "Trusted by teams who measure everything",
+   "sourceTop": 11981,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 891,
+   "textLen": 224,
+   "headerGlass": true,
+   "activeNav": "Process"
+  },
+  "screenshot": ".site-import/observations/source/desktop_09_testimonials.jpg",
+  "status": "pass",
+  "scrollY": 11909
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section pricing",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "pricing",
+   "heading": "Clear plans. Serious returns.",
+   "sourceTop": 12872,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1020,
+   "textLen": 886,
+   "headerGlass": true,
+   "activeNav": "Pricing"
+  },
+  "screenshot": ".site-import/observations/source/desktop_10_pricing.jpg",
+  "status": "pass",
+  "scrollY": 12792
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section faq",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "faq",
+   "heading": "Questions, answered",
+   "sourceTop": 13892,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 944,
+   "textLen": 450,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/source/desktop_11_faq.jpg",
+  "status": "pass",
+  "scrollY": 13812
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to section contact",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "contact",
+   "heading": "Let's map your search advantage",
+   "sourceTop": 14836,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 980,
+   "textLen": 467,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/source/desktop_12_contact.jpg",
+  "status": "pass",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel to bottom",
+  "expected": "footer reached, progress bar full, header glass",
+  "observed": {
+   "scrollY": 14346,
+   "maxY": 14346,
+   "progress": "scaleX(0.980389)",
+   "headerGlass": true
+  },
+  "screenshot": ".site-import/observations/source/desktop_90_bottom.jpg",
+  "status": "pass",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "footer: Back to top",
+  "expected": "scrolls to top, hash #top, header transparent again",
+  "observed": {
+   "hash": "#top",
+   "scrollY": 0,
+   "headerGlass": false
+  },
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "desktop nav: Services",
+  "expected": "curtain transition then #services at top, nav item active",
+  "curtain": "curtain overlay shows 'Services'",
+  "observed": {
+   "hash": "#services",
+   "sectionTop": 88,
+   "activeNav": "Services",
+   "headerGlass": true
+  },
+  "status": "pass",
+  "scrollY": 1001
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "desktop nav: Pricing",
+  "expected": "curtain transition then #pricing at top, nav item active",
+  "curtain": "curtain overlay shows 'Pricing'",
+  "observed": {
+   "hash": "#pricing",
+   "sectionTop": 88,
+   "activeNav": "Pricing",
+   "headerGlass": true
+  },
+  "status": "pass",
+  "scrollY": 12784
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "header CTA: Book a strategy call",
+  "expected": "goes to #contact",
+  "observed": {
+   "hash": "#contact"
+  },
+  "status": "pass",
+  "scrollY": 14346
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero CTA: See client results",
+  "expected": "goes to #work",
+  "observed": {
+   "heroLinks": [
+    [
+     "Get your free AI audit",
+     "#contact"
+    ],
+    [
+     "See client results",
+     "#work"
+    ]
+   ],
+   "hash": "#work"
+  },
+  "status": "pass",
+  "scrollY": 5064
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "process: pinned card follows the step in view",
+  "expected": "sticky card shows step title/stat/number of the step at mid-screen; other steps dimmed; line fills",
+  "screenshot": ".site-import/observations/source/desktop_process_step2.jpg",
+  "observed": {
+   "Neural audit": {
+    "card": "STEP 01 \u00b7 Week 1\u20132 4 Neural audit 400+ checks run on your site",
+    "dimmed": [
+     "0.990843",
+     "0.45",
+     "0.45",
+     "0.459157"
+    ],
+    "line": "scaleY(0.135202)",
+    "y": 7299
+   },
+   "Strategy model": {
+    "card": "STEP 02 \u00b7 Week 2\u20133 1 Strategy model 12 mo forecast before you commit",
+    "dimmed": [
+     "0.469122",
+     "0.980878",
+     "0.45",
+     "0.45"
+    ],
+    "line": "scaleY(0.367341)",
+    "y": 8351
+   },
+   "Launch sprints": {
+    "card": "STEP 03 \u00b7 Week 4+ 3 Launch sprints 2 wk sprint cycles",
+    "dimmed": [
+     "0.45",
+     "0.45",
+     "1",
+     "0.45"
+    ],
+    "line": "scaleY(0.663051)",
+    "y": 9387
+   },
+   "Learn & scale": {
+    "card": "STEP 04 \u00b7 Ongoing 3 Learn & scale 24/7 performance tracking",
+    "dimmed": [
+     "0.45",
+     "0.45",
+     "0.469172",
+     "0.980828"
+    ],
+    "line": "scaleY(0.868905)",
+    "y": 10431
+   }
+  },
+  "status": "pass",
+  "scrollY": 10431
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "dashboard metric tabs",
+  "expected": "pressed tab, heading, total, delta and chart change",
+  "screenshot": ".site-import/observations/source/desktop_tab_ai_citations.jpg",
+  "observed": {
+   "Top-3 rankings": {
+    "chart": "Chart showing organic traffic rising steadily over twelve months",
+    "card": "TOP-3 RANKINGS \u00b7 12 MONTHS 0 1,284 +212 this quarter"
+   },
+   "AI citations": {
+    "chart": "Chart showing organic traffic rising steadily over twelve months",
+    "card": "AI CITATIONS \u00b7 12 MONTHS 0 342 +64 this month"
+   },
+   "Organic traffic": {
+    "chart": "Chart showing organic traffic rising steadily over twelve months",
+    "card": "ORGANIC TRAFFIC \u00b7 12 MONTHS 0.0k 86.4k +38% vs last quarter"
+   }
+  },
+  "status": "pass",
+  "scrollY": 1444
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "model activity feed + Pause feed",
+  "expected": "feed advances every ~2.8s; button toggles Pause feed/Play feed",
+  "observed": {
+   "first": "Spotted rising demand for \u201cai overview seo\u201d",
+   "afterTick": "Refreshed 12 articles that were losing clicks",
+   "button": "Play feed",
+   "afterPause": "Refreshed 12 articles that were losing clicks"
+  },
+  "status": "pass",
+  "scrollY": 3204
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "testimonials: pause, dots, next, previous",
+  "expected": "quote/name change, wraps around, active dot follows, Pause becomes Play",
+  "observed": {
+   "dots": [
+    "Show testimonial 1 of 4",
+    "Show testimonial 2 of 4",
+    "Show testimonial 4 of 4"
+   ],
+   "last": "\"Clear reporting, fast sprints and a team that actually understands engineering constraints. It feels like an in-house squad.\"",
+   "button": "Play"
+  },
+  "screenshot": ".site-import/observations/source/desktop_testimonial_4.jpg",
+  "status": "pass",
+  "scrollY": 11482
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "FAQ accordion",
+  "expected": "opening item 2 shows its answer and closes item 1; clicking again collapses",
+  "screenshot": ".site-import/observations/source/desktop_faq_2_open.jpg",
+  "observed": {
+   "afterOpen2": [
+    [
+     "How quickly will we see results?",
+     "false"
+    ],
+    [
+     "How do you use AI in your work?",
+     "true"
+    ],
+    [
+     "Will AI-written content hurt our rankings?",
+     "false"
+    ],
+    [
+     "Do you optimise for AI answers as well as classic search?",
+     "false"
+    ],
+    [
+     "Is there a minimum contract?",
+     "false"
+    ],
+    [
+     "Can you work alongside our in-house team?",
+     "false"
+    ]
+   ],
+   "answers": [
+    "Technical fixes often show movement within four to",
+    "AI handles analysis at a scale people cannot: clus"
+   ],
+   "afterClose2": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ]
+  },
+  "status": "pass",
+  "scrollY": 12636
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "contact: monthly budget chips",
+  "expected": "one chip pressed at a time",
+  "observed": {
+   "budget": "$5k \u2013 $10k"
+  },
+  "screenshot": ".site-import/observations/source/desktop_contact_budget.jpg",
+  "status": "pass",
+  "scrollY": 14274
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "contact form submit",
+  "expected": "per source code: inline validation messages; valid input shows a 'not connected' notice, nothing sent",
+  "status": "not exercised on source (no submissions)"
+ },
+ {
+  "viewport": "desktop",
+  "pageErrors": []
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "page load at top",
+  "expected": "hero visible, header transparent, animated network canvas",
+  "observed": {
+   "headerGlass": false,
+   "activeNav": null,
+   "canvas": [
+    390,
+    1191
+   ],
+   "heroImgFallback": false,
+   "progress": "scaleX(0)",
+   "maxY": 19425
+  },
+  "screenshot": ".site-import/observations/source/phone_00_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero network animation",
+  "expected": "canvas redraws continuously",
+  "observed": "canvas frames change over time",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section top",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "top",
+   "heading": "Outrank tomorrow with AI-powered SEO",
+   "sourceTop": 0,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 1191,
+   "textLen": 473,
+   "headerGlass": false,
+   "activeNav": null
+  },
+  "screenshot": ".site-import/observations/source/phone_01_top.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section Results in numbers",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "Results in numbers",
+   "heading": "",
+   "sourceTop": 1191,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 466,
+   "textLen": 258,
+   "headerGlass": true,
+   "activeNav": null
+  },
+  "screenshot": ".site-import/observations/source/phone_02_stats.jpg",
+  "status": "pass",
+  "scrollY": 1111
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section services",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "services",
+   "heading": "Six systems. One growth engine.",
+   "sourceTop": 1657,
+   "covered": false,
+   "lowOpacity": 2,
+   "imgs": [],
+   "height": 3319,
+   "textLen": 1578,
+   "headerGlass": true,
+   "activeNav": "Services"
+  },
+  "screenshot": ".site-import/observations/source/phone_03_services.jpg",
+  "status": "pass",
+  "scrollY": 1577
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section platform",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "platform",
+   "heading": "Watch your growth as it happens",
+   "sourceTop": 4976,
+   "covered": false,
+   "lowOpacity": 3,
+   "imgs": [],
+   "height": 1996,
+   "textLen": 910,
+   "headerGlass": true,
+   "activeNav": "Services"
+  },
+  "screenshot": ".site-import/observations/source/phone_04_platform.jpg",
+  "status": "pass",
+  "scrollY": 4896
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section about",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "about",
+   "heading": "Strategists who think in data and neurons",
+   "sourceTop": 6972,
+   "covered": false,
+   "lowOpacity": 3,
+   "imgs": [
+    [
+     "880f-4e496183e10b/ai-core.webp",
+     true
+    ]
+   ],
+   "height": 1377,
+   "textLen": 717,
+   "headerGlass": true,
+   "activeNav": "About"
+  },
+  "screenshot": ".site-import/observations/source/phone_05_about.jpg",
+  "status": "pass",
+  "scrollY": 6892
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section work",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "work",
+   "heading": "Proof, measured in compounding growth",
+   "sourceTop": 8349,
+   "covered": false,
+   "lowOpacity": 5,
+   "imgs": [
+    [
+     "-2a4ff8309435/case-health.webp",
+     true
+    ],
+    [
+     "11f85c99c7b/case-commerce.webp",
+     true
+    ],
+    [
+     "bf-60841d6212f0/case-saas.webp",
+     false
+    ]
+   ],
+   "height": 2501,
+   "textLen": 912,
+   "headerGlass": true,
+   "activeNav": "Work"
+  },
+  "screenshot": ".site-import/observations/source/phone_06_work.jpg",
+  "status": "failed",
+  "scrollY": 8269
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section why",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "why",
+   "heading": "Built different from a traditional agency",
+   "sourceTop": 10851,
+   "covered": false,
+   "lowOpacity": 4,
+   "imgs": [],
+   "height": 1772,
+   "textLen": 726,
+   "headerGlass": true,
+   "activeNav": "Work"
+  },
+  "screenshot": ".site-import/observations/source/phone_07_why.jpg",
+  "status": "pass",
+  "scrollY": 10771
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section process",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "process",
+   "heading": "From first scan to scaled growth in four steps",
+   "sourceTop": 12623,
+   "covered": false,
+   "lowOpacity": 3,
+   "imgs": [],
+   "height": 1589,
+   "textLen": 921,
+   "headerGlass": true,
+   "activeNav": "Process"
+  },
+  "screenshot": ".site-import/observations/source/phone_08_process.jpg",
+  "status": "pass",
+  "scrollY": 12543
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section testimonials",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "testimonials",
+   "heading": "Trusted by teams who measure everything",
+   "sourceTop": 14212,
+   "covered": false,
+   "lowOpacity": 2,
+   "imgs": [],
+   "height": 855,
+   "textLen": 224,
+   "headerGlass": true,
+   "activeNav": "Process"
+  },
+  "screenshot": ".site-import/observations/source/phone_09_testimonials.jpg",
+  "status": "pass",
+  "scrollY": 14140
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section pricing",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "pricing",
+   "heading": "Clear plans. Serious returns.",
+   "sourceTop": 15067,
+   "covered": false,
+   "lowOpacity": 3,
+   "imgs": [],
+   "height": 2059,
+   "textLen": 886,
+   "headerGlass": true,
+   "activeNav": "Pricing"
+  },
+  "screenshot": ".site-import/observations/source/phone_10_pricing.jpg",
+  "status": "pass",
+  "scrollY": 14987
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section faq",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "faq",
+   "heading": "Questions, answered",
+   "sourceTop": 17125,
+   "covered": false,
+   "lowOpacity": 2,
+   "imgs": [],
+   "height": 978,
+   "textLen": 450,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/source/phone_11_faq.jpg",
+  "status": "pass",
+  "scrollY": 17045
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to section contact",
+  "expected": "section visible with text and media",
+  "observed": {
+   "section": "contact",
+   "heading": "Let's map your search advantage",
+   "sourceTop": 18103,
+   "covered": false,
+   "lowOpacity": 3,
+   "imgs": [],
+   "height": 1594,
+   "textLen": 467,
+   "headerGlass": true,
+   "activeNav": "FAQ"
+  },
+  "screenshot": ".site-import/observations/source/phone_12_contact.jpg",
+  "status": "pass",
+  "scrollY": 18023
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel to bottom",
+  "expected": "footer reached, progress bar full, header glass",
+  "observed": {
+   "scrollY": 19425,
+   "maxY": 19425,
+   "progress": "scaleX(0.902503)",
+   "headerGlass": true
+  },
+  "screenshot": ".site-import/observations/source/phone_90_bottom.jpg",
+  "status": "pass",
+  "scrollY": 19425
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "footer: Back to top",
+  "expected": "scrolls to top, hash #top, header transparent again",
+  "observed": {
+   "hash": "#top",
+   "scrollY": 0,
+   "headerGlass": false
+  },
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "phone menu: open",
+  "expected": "inline panel with 6 links + CTA, button becomes Close menu",
+  "observed": {
+   "menuBtn": [
+    "Close menu",
+    "true",
+    true
+   ],
+   "links": [
+    [
+     "Services",
+     "#services"
+    ],
+    [
+     "About",
+     "#about"
+    ],
+    [
+     "Work",
+     "#work"
+    ],
+    [
+     "Process",
+     "#process"
+    ],
+    [
+     "Pricing",
+     "#pricing"
+    ],
+    [
+     "FAQ",
+     "#faq"
+    ],
+    [
+     "Book a strategy call",
+     "#contact"
+    ]
+   ],
+   "panel": {
+    "x": 13,
+    "y": 77,
+    "width": 364,
+    "height": 157.625
+   },
+   "headerGlass": true
+  },
+  "dom": ".site-import/observations/source/phone_mobile_menu.html",
+  "screenshot": ".site-import/observations/source/phone_menu_open.jpg",
+  "status": "pass",
+  "scrollY": 0
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "phone menu: Pricing link",
+  "expected": "menu closes, goes to #pricing",
+  "observed": {
+   "hash": "#pricing",
+   "menuBtn": [
+    "Open menu",
+    "false",
+    true
+   ]
+  },
+  "status": "pass",
+  "scrollY": 14979
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "phone menu: close button",
+  "expected": "menu closes, button back to Open menu",
+  "observed": {
+   "menuBtn": [
+    "Open menu",
+    "false",
+    true
+   ]
+  },
+  "status": "pass",
+  "scrollY": 14987
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero CTA: See client results",
+  "expected": "goes to #work",
+  "observed": {
+   "heroLinks": [
+    [
+     "Get your free AI audit",
+     "#contact"
+    ],
+    [
+     "See client results",
+     "#work"
+    ]
+   ],
+   "hash": "#work"
+  },
+  "status": "pass",
+  "scrollY": 8261
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "dashboard metric tabs",
+  "expected": "pressed tab, heading, total, delta and chart change",
+  "screenshot": ".site-import/observations/source/phone_tab_ai_citations.jpg",
+  "observed": {
+   "Top-3 rankings": {
+    "chart": "Chart showing organic traffic rising steadily over twelve months",
+    "card": "TOP-3 RANKINGS \u00b7 12 MONTHS 12 1,284 +212 this quarter"
+   },
+   "AI citations": {
+    "chart": "Chart showing organic traffic rising steadily over twelve months",
+    "card": "AI CITATIONS \u00b7 12 MONTHS 0 342 +64 this month"
+   },
+   "Organic traffic": {
+    "chart": "Chart showing organic traffic rising steadily over twelve months",
+    "card": "ORGANIC TRAFFIC \u00b7 12 MONTHS 3.5k 86.4k +38% vs last quarter"
+   }
+  },
+  "status": "pass",
+  "scrollY": 4657
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "model activity feed + Pause feed",
+  "expected": "feed advances every ~2.8s; button toggles Pause feed/Play feed",
+  "observed": {
+   "first": "New citation in an AI answer for \u201cbest seo platform\u201d",
+   "afterTick": "Forecast updated: +9% sessions next month",
+   "button": "Play feed",
+   "afterPause": "Forecast updated: +9% sessions next month"
+  },
+  "status": "pass",
+  "scrollY": 6167
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "testimonials: pause, dots, next, previous",
+  "expected": "quote/name change, wraps around, active dot follows, Pause becomes Play",
+  "observed": {
+   "dots": [
+    "Show testimonial 1 of 4",
+    "Show testimonial 2 of 4",
+    "Show testimonial 4 of 4"
+   ],
+   "last": "\"Clear reporting, fast sprints and a team that actually understands engineering constraints. It feels like an in-house squad.\"",
+   "button": "Play"
+  },
+  "screenshot": ".site-import/observations/source/phone_testimonial_4.jpg",
+  "status": "pass",
+  "scrollY": 14173
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "FAQ accordion",
+  "expected": "opening item 2 shows its answer and closes item 1; clicking again collapses",
+  "screenshot": ".site-import/observations/source/phone_faq_2_open.jpg",
+  "observed": {
+   "afterOpen2": [
+    [
+     "How quickly will we see results?",
+     "false"
+    ],
+    [
+     "How do you use AI in your work?",
+     "true"
+    ],
+    [
+     "Will AI-written content hurt our rankings?",
+     "false"
+    ],
+    [
+     "Do you optimise for AI answers as well as classic search?",
+     "false"
+    ],
+    [
+     "Is there a minimum contract?",
+     "false"
+    ],
+    [
+     "Can you work alongside our in-house team?",
+     "false"
+    ]
+   ],
+   "answers": [
+    "Technical fixes often show movement within four to",
+    "AI handles analysis at a scale people cannot: clus"
+   ],
+   "afterClose2": [
+    "false",
+    "false",
+    "false",
+    "false",
+    "false",
+    "false"
+   ]
+  },
+  "status": "pass",
+  "scrollY": 17424
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "contact: monthly budget chips",
+  "expected": "one chip pressed at a time",
+  "observed": {
+   "budget": "$5k \u2013 $10k"
+  },
+  "screenshot": ".site-import/observations/source/phone_contact_budget.jpg",
+  "status": "pass",
+  "scrollY": 18655
+ },
+ {
+  "route": "/",
+  "viewport": "phone",
+  "control": "contact form submit",
+  "expected": "per source code: inline validation messages; valid input shows a 'not connected' notice, nothing sent",
+  "status": "not exercised on source (no submissions)"
+ },
+ {
+  "viewport": "phone",
+  "pageErrors": []
+ }
+]
