@@ -68,7 +68,7 @@
   },
   "screenshot": ".site-import/observations/source/desktop_02_stats.jpg",
   "status": "pass",
-  "scrollY": 1436
+  "scrollY": 718
  },
  {
   "route": "/",
@@ -101,7 +101,7 @@
    "heading": "Watch your growth as it happens",
    "sourceTop": 2778,
    "covered": false,
-   "lowOpacity": 0,
+   "lowOpacity": 2,
    "imgs": [],
    "height": 1370,
    "textLen": 936,
@@ -148,7 +148,7 @@
    "heading": "Proof, measured in compounding growth",
    "sourceTop": 5152,
    "covered": false,
-   "lowOpacity": 3,
+   "lowOpacity": 0,
    "imgs": [
     [
      "-2a4ff8309435/case-health.webp",
@@ -182,7 +182,7 @@
    "heading": "Built different from a traditional agency",
    "sourceTop": 6367,
    "covered": false,
-   "lowOpacity": 1,
+   "lowOpacity": 0,
    "imgs": [],
    "height": 934,
    "textLen": 726,
@@ -233,7 +233,7 @@
   },
   "screenshot": ".site-import/observations/source/desktop_09_testimonials.jpg",
   "status": "pass",
-  "scrollY": 11901
+  "scrollY": 11909
  },
  {
   "route": "/",
@@ -275,7 +275,7 @@
   },
   "screenshot": ".site-import/observations/source/desktop_11_faq.jpg",
   "status": "pass",
-  "scrollY": 13820
+  "scrollY": 13812
  },
  {
   "route": "/",
@@ -296,7 +296,7 @@
   },
   "screenshot": ".site-import/observations/source/desktop_12_contact.jpg",
   "status": "pass",
-  "scrollY": 14354
+  "scrollY": 14346
  },
  {
   "route": "/",
@@ -304,9 +304,9 @@
   "control": "wheel to bottom",
   "expected": "footer reached, progress bar full, header glass",
   "observed": {
-   "scrollY": 14354,
-   "maxY": 14354,
-   "progress": "scaleX(0.973073)",
+   "scrollY": 14346,
+   "maxY": 14346,
+   "progress": "scaleX(0.980389)",
    "headerGlass": true
   },
   "screenshot": ".site-import/observations/source/desktop_90_bottom.jpg",
@@ -331,6 +331,7 @@
   "viewport": "desktop",
   "control": "desktop nav: Services",
   "expected": "curtain transition then #services at top, nav item active",
+  "curtain": "curtain overlay shows 'Services'",
   "observed": {
    "hash": "#services",
    "sectionTop": 88,
@@ -345,6 +346,7 @@
   "viewport": "desktop",
   "control": "desktop nav: Pricing",
   "expected": "curtain transition then #pricing at top, nav item active",
+  "curtain": "curtain overlay shows 'Pricing'",
   "observed": {
    "hash": "#pricing",
    "sectionTop": 88,
@@ -352,16 +354,17 @@
    "headerGlass": true
   },
   "status": "pass",
-  "scrollY": 12792
+  "scrollY": 12784
  },
  {
   "route": "/",
   "viewport": "desktop",
   "control": "header CTA: Book a strategy call",
   "expected": "goes to #contact",
-  "status": "failed",
-  "error": "Page.wait_for_function: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.",
-  "screenshot": ".site-import/observations/source/desktop_FAIL_header_cta_book_a_strategy_call.jpg",
+  "observed": {
+   "hash": "#contact"
+  },
+  "status": "pass",
   "scrollY": 14346
  },
  {
@@ -384,6 +387,61 @@
   },
   "status": "pass",
   "scrollY": 5064
+ },
+ {
+  "route": "/",
+  "viewport": "desktop",
+  "control": "process: pinned card follows the step in view",
+  "expected": "sticky card shows step title/stat/number of the step at mid-screen; other steps dimmed; line fills",
+  "screenshot": ".site-import/observations/source/desktop_process_step2.jpg",
+  "observed": {
+   "Neural audit": {
+    "card": "STEP 01 \u00b7 Week 1\u20132 4 Neural audit 400+ checks run on your site",
+    "dimmed": [
+     "0.990843",
+     "0.45",
+     "0.45",
+     "0.459157"
+    ],
+    "line": "scaleY(0.135202)",
+    "y": 7299
+   },
+   "Strategy model": {
+    "card": "STEP 02 \u00b7 Week 2\u20133 1 Strategy model 12 mo forecast before you commit",
+    "dimmed": [
+     "0.469122",
+     "0.980878",
+     "0.45",
+     "0.45"
+    ],
+    "line": "scaleY(0.367341)",
+    "y": 8351
+   },
+   "Launch sprints": {
+    "card": "STEP 03 \u00b7 Week 4+ 3 Launch sprints 2 wk sprint cycles",
+    "dimmed": [
+     "0.45",
+     "0.45",
+     "1",
+     "0.45"
+    ],
+    "line": "scaleY(0.663051)",
+    "y": 9387
+   },
+   "Learn & scale": {
+    "card": "STEP 04 \u00b7 Ongoing 3 Learn & scale 24/7 performance tracking",
+    "dimmed": [
+     "0.45",
+     "0.45",
+     "0.469172",
+     "0.980828"
+    ],
+    "line": "scaleY(0.868905)",
+    "y": 10431
+   }
+  },
+  "status": "pass",
+  "scrollY": 10431
  },
  {
   "route": "/",
@@ -414,13 +472,13 @@
   "control": "model activity feed + Pause feed",
   "expected": "feed advances every ~2.8s; button toggles Pause feed/Play feed",
   "observed": {
-   "first": "Refreshed 12 articles that were losing clicks",
-   "afterTick": "Fixed 38 crawl errors on product pages",
+   "first": "Spotted rising demand for \u201cai overview seo\u201d",
+   "afterTick": "Refreshed 12 articles that were losing clicks",
    "button": "Play feed",
-   "afterPause": "Fixed 38 crawl errors on product pages"
+   "afterPause": "Refreshed 12 articles that were losing clicks"
   },
   "status": "pass",
-  "scrollY": 2853
+  "scrollY": 3204
  },
  {
   "route": "/",
@@ -487,7 +545,7 @@
    ]
   },
   "status": "pass",
-  "scrollY": 12579
+  "scrollY": 12636
  },
  {
   "route": "/",
@@ -567,10 +625,21 @@
   "viewport": "phone",
   "control": "wheel to section Results in numbers",
   "expected": "section visible with text and media",
-  "status": "failed",
-  "error": "Page.wait_for_function: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.",
-  "screenshot": ".site-import/observations/source/phone_FAIL_wheel_to_section_results_in_numbers.jpg",
-  "scrollY": 2011
+  "observed": {
+   "section": "Results in numbers",
+   "heading": "",
+   "sourceTop": 1191,
+   "covered": false,
+   "lowOpacity": 0,
+   "imgs": [],
+   "height": 466,
+   "textLen": 258,
+   "headerGlass": true,
+   "activeNav": null
+  },
+  "screenshot": ".site-import/observations/source/phone_02_stats.jpg",
+  "status": "pass",
+  "scrollY": 1111
  },
  {
   "route": "/",
@@ -582,7 +651,7 @@
    "heading": "Six systems. One growth engine.",
    "sourceTop": 1657,
    "covered": false,
-   "lowOpacity": 0,
+   "lowOpacity": 2,
    "imgs": [],
    "height": 3319,
    "textLen": 1578,
@@ -606,7 +675,7 @@
    "lowOpacity": 3,
    "imgs": [],
    "height": 1996,
-   "textLen": 920,
+   "textLen": 910,
    "headerGlass": true,
    "activeNav": "Services"
   },
@@ -650,7 +719,7 @@
    "heading": "Proof, measured in compounding growth",
    "sourceTop": 8349,
    "covered": false,
-   "lowOpacity": 6,
+   "lowOpacity": 5,
    "imgs": [
     [
      "-2a4ff8309435/case-health.webp",
@@ -658,7 +727,7 @@
     ],
     [
      "11f85c99c7b/case-commerce.webp",
-     false
+     true
     ],
     [
      "bf-60841d6212f0/case-saas.webp",
@@ -729,13 +798,13 @@
    "lowOpacity": 2,
    "imgs": [],
    "height": 855,
-   "textLen": 235,
+   "textLen": 224,
    "headerGlass": true,
    "activeNav": "Process"
   },
   "screenshot": ".site-import/observations/source/phone_09_testimonials.jpg",
   "status": "pass",
-  "scrollY": 14132
+  "scrollY": 14140
  },
  {
   "route": "/",
@@ -806,14 +875,14 @@
   "control": "wheel to bottom",
   "expected": "footer reached, progress bar full, header glass",
   "observed": {
-   "scrollY": 19433,
-   "maxY": 19433,
-   "progress": "scaleX(0.900393)",
+   "scrollY": 19425,
+   "maxY": 19425,
+   "progress": "scaleX(0.902503)",
    "headerGlass": true
   },
   "screenshot": ".site-import/observations/source/phone_90_bottom.jpg",
   "status": "pass",
-  "scrollY": 19433
+  "scrollY": 19425
  },
  {
   "route": "/",
@@ -873,7 +942,7 @@
     "x": 13,
     "y": 77,
     "width": 364,
-    "height": 108.8125
+    "height": 157.625
    },
    "headerGlass": true
   },
@@ -943,7 +1012,7 @@
   "observed": {
    "Top-3 rankings": {
     "chart": "Chart showing organic traffic rising steadily over twelve months",
-    "card": "TOP-3 RANKINGS \u00b7 12 MONTHS 98 1,284 +212 this quarter"
+    "card": "TOP-3 RANKINGS \u00b7 12 MONTHS 12 1,284 +212 this quarter"
    },
    "AI citations": {
     "chart": "Chart showing organic traffic rising steadily over twelve months",
@@ -951,7 +1020,7 @@
    },
    "Organic traffic": {
     "chart": "Chart showing organic traffic rising steadily over twelve months",
-    "card": "ORGANIC TRAFFIC \u00b7 12 MONTHS 3.2k 86.4k +38% vs last quarter"
+    "card": "ORGANIC TRAFFIC \u00b7 12 MONTHS 3.5k 86.4k +38% vs last quarter"
    }
   },
   "status": "pass",
@@ -963,10 +1032,10 @@
   "control": "model activity feed + Pause feed",
   "expected": "feed advances every ~2.8s; button toggles Pause feed/Play feed",
   "observed": {
-   "first": "Flagged a competitor gaining on 6 keywords",
-   "afterTick": "Spotted rising demand for \u201cai overview seo\u201d",
+   "first": "New citation in an AI answer for \u201cbest seo platform\u201d",
+   "afterTick": "Forecast updated: +9% sessions next month",
    "button": "Play feed",
-   "afterPause": "Spotted rising demand for \u201cai overview seo\u201d"
+   "afterPause": "Forecast updated: +9% sessions next month"
   },
   "status": "pass",
   "scrollY": 6167
@@ -987,7 +1056,7 @@
   },
   "screenshot": ".site-import/observations/source/phone_testimonial_4.jpg",
   "status": "pass",
-  "scrollY": 14171
+  "scrollY": 14173
  },
  {
   "route": "/",
