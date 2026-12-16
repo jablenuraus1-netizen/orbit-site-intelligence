@@ -31,7 +31,9 @@ function Index() {
         <div className={"\x62g-gradient-neon absolute \x69nset-x-0 top-1/2 h-px \x6frigin-left \x61nimate-intro-line \x73hadow-glow-cyan"} />
       </div>
       <ScrollProgressBar />
-      <CursorRing />
+      <NeonCursor />
+      <CardPointerGlow />
+      <div className="d4s-grain" aria-hidden="true" />
       <ImportedHeader />
       <main style={{ opacity: "1" }}>
         <ImportedSectionOutrankTomorrowWithAI />
@@ -161,6 +163,10 @@ function ImportedHeader() {
 function ImportedSectionOutrankTomorrowWithAI() {
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28" id="top">
+      <div className="d4s-orbs" aria-hidden="true">
+        <span className="d4s-orb d4s-orb--a" style={{ top: "18%", right: "-8%" }} />
+        <span className="d4s-orb d4s-orb--b" style={{ bottom: "-10%", left: "-6%" }} />
+      </div>
       <div className="absolute inset-0 -z-10" style={{ opacity: "1", transform: "none" }}>
         <div className={"\x67rid-bg absolute inset-0"} />
         <HeroNetworkCanvas className="absolute inset-0" />
@@ -172,11 +178,11 @@ function ImportedSectionOutrankTomorrowWithAI() {
       </div>
       <div className={"absolute \x69nset-x-0 bottom-0 -z-10 h-40 \x62g-linear-to-b \x66rom-transparent \x74o-background"} aria-hidden="true" />
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <div className={"min-w-0 text-center \x6cg:\x74ext-left"}>
+        <div className={"d4s-hero-copy min-w-0 text-center \x6cg:\x74ext-left"}>
           <p className="glass eyebrow inline-flex items-center gap-2 rounded-full px-4 py-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 \x61nimate-pulse-glow rounded-full \x62g-neon-cyan"} />Neural search intelligence</p>
-          <h1 className={"mt-6 text-[2.6rem] leading-[1.05] font-semibold text-balance sm:text-6xl \x6cg:\x74ext-[\x33.\x37rem]"} style={{ opacity: "1", transform: "none" }}>Outrank tomorrow with <span className={"text-gradient \x61nimate-gradient"}>AI-powered SEO</span></h1>
-          <p className="mx-auto mt-6 max-w-xl text-base text-pretty text-muted-foreground sm:text-lg lg:mx-0" style={{ opacity: "1", transform: "none" }}>D4S blends predictive search models with senior strategists to grow your rankings, traffic and revenue across Google and the AI answers your customers now trust.</p>
-          <div className={"mt-9 flex flex-col items-center justify-center gap-3 \x73m:\x66lex-row \x6cg:\x6austify-start"} style={{ opacity: "1", transform: "none" }}>
+          <h1 className="d4s-h1 mt-6" style={{ opacity: "1", transform: "none" }}>Outrank tomorrow with <span className={"text-gradient \x61nimate-gradient"}>AI&#8209;powered SEO</span></h1>
+          <p className="d4s-hero-sub mx-auto lg:mx-0" style={{ opacity: "1", transform: "none" }}>D4S blends predictive search models with senior strategists to grow your rankings, traffic and revenue across Google and the AI answers your customers now trust.</p>
+          <div className={"d4s-hero-ctas flex flex-col items-center justify-center gap-3 \x73m:\x66lex-row \x6cg:\x6austify-start"} style={{ opacity: "1", transform: "none" }}>
             <span className="inline-flex w-full sm:w-auto" style={{ transform: "none" }}>
               <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 rounded-full \x62g-gradient-neon \x61nimate-gradient font-semibold text-primary-foreground \x73hadow-glow-cyan transition-shadow duration-300 \x68over:\x73hadow-glow-violet h-12 px-7 text-base w-full sm:w-auto"} href="#contact">Get your free AI audit <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
             </span>
@@ -184,7 +190,7 @@ function ImportedSectionOutrankTomorrowWithAI() {
               <a className={"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-1 \x66ocus-visible:\x72ing-ring \x64isabled:\x70ointer-events-none disabled:opacity-50 \x64isabled:\x63ursor-not-allowed [&\x5fsvg]:\x70ointer-events-none [&\x5fsvg]:\x73ize-4 [&\x5fsvg]:\x73hrink-0 glass rounded-full font-semibold text-foreground transition-colors duration-300 \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan h-12 px-7 text-base w-full sm:w-auto"} href="#work"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg> See client results</a>
             </span>
           </div>
-          <ul className={"mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground \x6cg:\x6austify-start"} style={{ opacity: "1", transform: "none" }}>
+          <ul className={"d4s-hero-trust flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground \x6cg:\x6austify-start"} style={{ opacity: "1", transform: "none" }}>
             <li className="inline-flex items-center gap-2"><svg className="size-4 text-neon-cyan" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>No lock-in after 3 months</li>
             <li className="inline-flex items-center gap-2"><svg className="size-4 text-neon-cyan" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>Forecast before you commit</li>
             <li className="inline-flex items-center gap-2"><svg className="size-4 text-neon-cyan" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>Live reporting</li>
@@ -229,7 +235,7 @@ function ImportedSectionOutrankTomorrowWithAI() {
                 </svg>
                 <dl className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
                   <div className={"min-w-0 rounded-xl \x62order \x62order-border \x62g-surface/\x370 p-3"}>
-                    <dt className="truncate text-[0.7rem] text-muted-foreground sm:text-xs">Keywords in top 3</dt>
+                    <dt className="text-[0.7rem] leading-tight text-muted-foreground sm:text-xs">Keywords in top 3</dt>
                     <dd className="mt-1 font-display text-base font-semibold sm:text-xl">
                       <span className="tabular-nums">
                         <span aria-hidden="true">1,284</span>
@@ -239,7 +245,7 @@ function ImportedSectionOutrankTomorrowWithAI() {
                     <dd className="mt-0.5 font-mono text-[0.7rem] text-success">+212</dd>
                   </div>
                   <div className={"min-w-0 rounded-xl \x62order \x62order-border \x62g-surface/\x370 p-3"}>
-                    <dt className="truncate text-[0.7rem] text-muted-foreground sm:text-xs">Organic sessions</dt>
+                    <dt className="text-[0.7rem] leading-tight text-muted-foreground sm:text-xs">Organic sessions</dt>
                     <dd className="mt-1 font-display text-base font-semibold sm:text-xl">
                       <span className="tabular-nums">
                         <span aria-hidden="true">86.4k</span>
@@ -249,7 +255,7 @@ function ImportedSectionOutrankTomorrowWithAI() {
                     <dd className="mt-0.5 font-mono text-[0.7rem] text-success">+38%</dd>
                   </div>
                   <div className={"min-w-0 rounded-xl \x62order \x62order-border \x62g-surface/\x370 p-3"}>
-                    <dt className="truncate text-[0.7rem] text-muted-foreground sm:text-xs">AI answer citations</dt>
+                    <dt className="text-[0.7rem] leading-tight text-muted-foreground sm:text-xs">AI answer citations</dt>
                     <dd className="mt-1 font-display text-base font-semibold sm:text-xl">
                       <span className="tabular-nums">
                         <span aria-hidden="true">342</span>
@@ -300,52 +306,52 @@ function ImportedSectionResultsInNumbers() {
   return (
     <section className="relative px-5 py-10 sm:px-8" aria-label="Results in numbers">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        <div className="glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
+        <div className="d4s-stat glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
           <span className={"absolute -top-10 -right-10 size-28 rounded-full \x62lur-2xl \x62g-neon-cyan/\x310"} aria-hidden="true" />
-          <p className="font-display text-3xl font-semibold sm:text-5xl text-neon-cyan">
+          <p className="d4s-stat-num font-display text-neon-cyan">
             <span className="tabular-nums">
               <span aria-hidden="true">312%</span>
               <span className={"\x73r-only"}>312%</span>
             </span>
           </p>
-          <p className="mt-3 text-sm font-medium text-foreground sm:text-base">Average organic traffic lift</p>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">Across 12-month engagements</p>
+          <p className="d4s-stat-label">Average organic traffic lift</p>
+          <p className="d4s-stat-note">Across 12-month engagements</p>
           <span className={"mt-5 block h-px w-full \x62g-linear-to-r \x66rom-transparent \x74o-transparent \x76ia-neon-cyan/\x360"} aria-hidden="true" />
         </div>
-        <div className="glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
+        <div className="d4s-stat glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
           <span className={"absolute -top-10 -right-10 size-28 rounded-full \x62lur-2xl \x62g-neon-blue/\x310"} aria-hidden="true" />
-          <p className="font-display text-3xl font-semibold sm:text-5xl text-neon-blue">
+          <p className="d4s-stat-num font-display text-neon-blue">
             <span className="tabular-nums">
               <span aria-hidden="true">18,400+</span>
               <span className={"\x73r-only"}>18,400+</span>
             </span>
           </p>
-          <p className="mt-3 text-sm font-medium text-foreground sm:text-base">Page-one keywords won</p>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">Tracked across client portfolios</p>
+          <p className="d4s-stat-label">Page-one keywords won</p>
+          <p className="d4s-stat-note">Tracked across client portfolios</p>
           <span className={"mt-5 block h-px w-full \x62g-linear-to-r \x66rom-transparent \x74o-transparent \x76ia-neon-blue/\x360"} aria-hidden="true" />
         </div>
-        <div className="glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
+        <div className="d4s-stat glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
           <span className={"absolute -top-10 -right-10 size-28 rounded-full \x62lur-2xl \x62g-neon-violet/\x310"} aria-hidden="true" />
-          <p className="font-display text-3xl font-semibold sm:text-5xl text-neon-violet">
+          <p className="d4s-stat-num font-display text-neon-violet">
             <span className="tabular-nums">
               <span aria-hidden="true">$48M</span>
               <span className={"\x73r-only"}>$48M</span>
             </span>
           </p>
-          <p className="mt-3 text-sm font-medium text-foreground sm:text-base">Revenue attributed to search</p>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">Measured in client analytics</p>
+          <p className="d4s-stat-label">Revenue attributed to search</p>
+          <p className="d4s-stat-note">Measured in client analytics</p>
           <span className={"mt-5 block h-px w-full \x62g-linear-to-r \x66rom-transparent \x74o-transparent \x76ia-neon-violet/\x360"} aria-hidden="true" />
         </div>
-        <div className="glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
+        <div className="d4s-stat glass neon-border spotlight relative rounded-2xl overflow-hidden p-5 sm:p-7" style={{ opacity: "1", transform: "perspective(1100px)" }}>
           <span className={"absolute -top-10 -right-10 size-28 rounded-full \x62lur-2xl \x62g-neon-cyan/\x310"} aria-hidden="true" />
-          <p className="font-display text-3xl font-semibold sm:text-5xl text-neon-cyan">
+          <p className="d4s-stat-num font-display text-neon-cyan">
             <span className="tabular-nums">
               <span aria-hidden="true">97%</span>
               <span className={"\x73r-only"}>97%</span>
             </span>
           </p>
-          <p className="mt-3 text-sm font-medium text-foreground sm:text-base">Client retention rate</p>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">Year over year</p>
+          <p className="d4s-stat-label">Client retention rate</p>
+          <p className="d4s-stat-note">Year over year</p>
           <span className={"mt-5 block h-px w-full \x62g-linear-to-r \x66rom-transparent \x74o-transparent \x76ia-neon-cyan/\x360"} aria-hidden="true" />
         </div>
       </div>
@@ -359,9 +365,9 @@ function ImportedSectionSixSystemsOneGrowth() {
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl top-1/4 -left-40 size-112 \x62g-neon-violet/\x312"} aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Services</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Six systems. <span className="text-gradient">One growth engine.</span></h2>
-          <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>Every service runs on the same intelligence layer, so insights from one channel sharpen all the others.</p>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Services</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Six systems. <span className="text-gradient">One growth engine.</span></h2>
+          <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>Every service runs on the same intelligence layer, so insights from one channel sharpen all the others.</p>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           <div className={"glass neon-border spotlight relative rounded-2xl group flex flex-col p-7 sm:col-span-2 lg:col-span-4 \x73m:\x67rid sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] \x73m:\x69tems-center sm:gap-8"} style={{ "--spot": "var(--neon-cyan)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
@@ -601,12 +607,16 @@ function ImportedSectionWatchYourGrowthAs() {
   const point = chart.points[pointIndex];
   return (
     <section className="relative overflow-hidden px-5 py-24 sm:px-8 lg:py-32" id="platform">
+      <div className="d4s-orbs" aria-hidden="true">
+        <span className="d4s-orb d4s-orb--a" style={{ top: "10%", left: "-12%" }} />
+        <span className="d4s-orb d4s-orb--b" style={{ bottom: "0%", right: "-10%" }} />
+      </div>
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl top-1/3 right-[-12%] size-120 \x62g-neon-cyan/\x310"} aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Live dashboard</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Watch your growth <span className="text-gradient">as it happens</span></h2>
-          <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>Every client gets a live view of rankings, traffic and AI visibility. Explore this sample: switch the metric and move across the chart.</p>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Live dashboard</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Watch your growth <span className="text-gradient">as it happens</span></h2>
+          <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>Every client gets a live view of rankings, traffic and AI visibility. Explore this sample: switch the metric and move across the chart.</p>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           <div className="glass neon-border spotlight relative rounded-2xl flex flex-col p-5 sm:col-span-2 sm:p-7 lg:col-span-4 lg:row-span-2" style={{ "--spot": color, opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
@@ -839,9 +849,9 @@ function ImportedSectionStrategistsWhoThinkIn() {
         </div>
         <div className="min-w-0">
           <div className="max-w-2xl">
-            <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />About D4S</p>
-            <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Strategists who think in <span className="text-gradient">data and neurons</span></h2>
-            <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>We are a team of search engineers, editors and data scientists. We built our own intelligence layer so brands can see where search is heading and get there first.</p>
+            <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />About D4S</p>
+            <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Strategists who think in <span className="text-gradient">data and neurons</span></h2>
+            <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>We are a team of search engineers, editors and data scientists. We built our own intelligence layer so brands can see where search is heading and get there first.</p>
           </div>
           <div className={"mt-9 \x73pace-y-5"}>
             <div className="flex gap-4" style={{ opacity: "1", transform: "none" }}>
@@ -925,18 +935,17 @@ function ImportedSectionProofMeasuredInCompounding() {
       <div className={"\x67rid-bg absolute inset-0 opacity-60"} aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Case studies</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Proof, measured in <span className="text-gradient">compounding growth</span></h2>
-          <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>A look at how brands in three different markets turned search into their strongest channel.</p>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Case studies</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Proof, measured in <span className="text-gradient">compounding growth</span></h2>
+          <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>A look at how brands in three different markets turned search into their strongest channel.</p>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
           <div className="glass neon-border spotlight relative rounded-2xl group flex flex-col overflow-hidden p-7" style={{ "--spot": "var(--neon-cyan)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
-            <div className="relative -mx-7 -mt-7 mb-6">
-              <div className={"relative overflow-hidden aspect-16/10 transition-transform duration-700 ease-out \x67roup-hover:\x73cale-105"}>
+            <div className="d4s-media mb-6">
+              <div className={"size-full transition-transform duration-700 ease-out \x67roup-hover:\x73cale-105"}>
                 <img className="size-full object-cover" style={{ opacity: "1", transform: "none" }} src="/site-assets/a3da2358305e7eb3.webp" alt="Glowing figure made of connected points with a heartbeat line and floating medical data panels" width="1200" height="750" loading="lazy" />
                 <span className={"\x62g-gradient-neon absolute inset-0"} style={{ transform: "translateX(101%)" }} aria-hidden="true" />
               </div>
-              <div className={"absolute \x69nset-x-0 bottom-0 h-1/2 \x62g-linear-to-b \x66rom-transparent \x74o-card"} aria-hidden="true" />
             </div>
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
@@ -993,12 +1002,11 @@ function ImportedSectionProofMeasuredInCompounding() {
             </ul>
           </div>
           <div className="glass neon-border spotlight relative rounded-2xl group flex flex-col overflow-hidden p-7" style={{ "--spot": "var(--neon-blue)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
-            <div className="relative -mx-7 -mt-7 mb-6">
-              <div className={"relative overflow-hidden aspect-16/10 transition-transform duration-700 ease-out \x67roup-hover:\x73cale-105"}>
+            <div className="d4s-media mb-6">
+              <div className={"size-full transition-transform duration-700 ease-out \x67roup-hover:\x73cale-105"}>
                 <img className="size-full object-cover" style={{ opacity: "1", transform: "none" }} src="/site-assets/67cfb508a5d5cf9f.webp" alt="Glowing shopping bags and parcels in front of a rising chart" width="1200" height="750" loading="lazy" />
                 <span className={"\x62g-gradient-neon absolute inset-0"} style={{ transform: "translateX(101%)" }} aria-hidden="true" />
               </div>
-              <div className={"absolute \x69nset-x-0 bottom-0 h-1/2 \x62g-linear-to-b \x66rom-transparent \x74o-card"} aria-hidden="true" />
             </div>
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
@@ -1055,12 +1063,11 @@ function ImportedSectionProofMeasuredInCompounding() {
             </ul>
           </div>
           <div className="glass neon-border spotlight relative rounded-2xl group flex flex-col overflow-hidden p-7" style={{ "--spot": "var(--neon-violet)", opacity: "1", transform: "perspective(1100px)" } as CSSProperties}>
-            <div className="relative -mx-7 -mt-7 mb-6">
-              <div className={"relative overflow-hidden aspect-16/10 transition-transform duration-700 ease-out \x67roup-hover:\x73cale-105"}>
+            <div className="d4s-media mb-6">
+              <div className={"size-full transition-transform duration-700 ease-out \x67roup-hover:\x73cale-105"}>
                 <img className="size-full object-cover" style={{ opacity: "1", transform: "none" }} src="/site-assets/53cf7b3d753c18a3.webp" alt="Glowing cloud of connected points above rows of servers" width="1200" height="750" loading="lazy" />
                 <span className={"\x62g-gradient-neon absolute inset-0"} style={{ transform: "translateX(101%)" }} aria-hidden="true" />
               </div>
-              <div className={"absolute \x69nset-x-0 bottom-0 h-1/2 \x62g-linear-to-b \x66rom-transparent \x74o-card"} aria-hidden="true" />
             </div>
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
@@ -1128,9 +1135,9 @@ function ImportedSectionBuiltDifferentFromA() {
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl top-10 right-[-10%] size-120 \x62g-neon-blue/\x312"} aria-hidden="true" />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Why choose us</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Built different from a <span className="text-gradient">traditional agency</span></h2>
-          <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>Less guesswork, faster shipping and a clear line from every task to revenue.</p>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Why choose us</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Built different from a <span className="text-gradient">traditional agency</span></h2>
+          <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>Less guesswork, faster shipping and a clear line from every task to revenue.</p>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -1282,9 +1289,9 @@ function ImportedSectionFromFirstScanTo() {
     <section className="relative px-5 py-24 sm:px-8 lg:py-32" id="process">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Workflow</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>From first scan to <span className="text-gradient">scaled growth</span> in four steps</h2>
-          <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>A clear, repeatable process, so you always know what is happening and why.</p>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Workflow</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>From first scan to <span className="text-gradient">scaled growth</span> in four steps</h2>
+          <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>A clear, repeatable process, so you always know what is happening and why.</p>
         </div>
         <div ref={gridRef} className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className={"hidden \x6cg:\x62lock"} aria-hidden="true">
@@ -1400,15 +1407,15 @@ function ImportedSectionClientTestimonials() {
       <div className={"pointer-events-none absolute rounded-full \x62lur-3xl top-1/3 left-1/2 size-136 \x2dtranslate-x-1/\x32 \x62g-neon-violet/\x312"} aria-hidden="true" />
       <div className="relative mx-auto max-w-4xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Testimonials</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Trusted by teams who <span className="text-gradient">measure everything</span></h2>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Testimonials</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Trusted by teams who <span className="text-gradient">measure everything</span></h2>
         </div>
         <div className="glass neon-border relative mt-14 overflow-hidden rounded-3xl p-7 sm:p-12">
           <svg className={"absolute top-6 right-6 size-16 \x74ext-neon-cyan/\x315 sm:size-24"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
             <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
           </svg>
-          <div className="relative min-h-72 sm:min-h-60" aria-live={playing ? "off" : "polite"}>
+          <div className="relative min-h-80 sm:min-h-72" aria-live={playing ? "off" : "polite"}>
             <figure
               key={index}
               className="d4s-testimonial-in cursor-grab touch-pan-y select-none active:cursor-grabbing"
@@ -1434,7 +1441,7 @@ function ImportedSectionClientTestimonials() {
                   <Star key={star} className="size-4 fill-current" aria-hidden="true" />
                 ))}
               </div>
-              <blockquote className="mt-6 font-display text-xl leading-snug font-medium text-balance sm:text-3xl">"{testimonial.quote}"</blockquote>
+              <blockquote className="d4s-pullquote mt-6">“{testimonial.quote}”</blockquote>
               <figcaption className="mt-8 flex items-center gap-4">
                 <span className="bg-gradient-neon flex size-12 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-primary-foreground">{testimonial.initials}</span>
                 <span className="min-w-0">
@@ -1474,11 +1481,15 @@ function ImportedSectionClientTestimonials() {
 function ImportedSectionClearPlansSeriousReturns() {
   return (
     <section className="relative px-5 py-24 sm:px-8 lg:py-32" id="pricing">
+      <div className="d4s-orbs" aria-hidden="true">
+        <span className="d4s-orb d4s-orb--a" style={{ top: "20%", left: "50%", marginLeft: "-17rem" }} />
+        <span className="d4s-orb d4s-orb--b" style={{ bottom: "-6%", right: "-8%" }} />
+      </div>
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Pricing</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Clear plans. <span className="text-gradient">Serious returns.</span></h2>
-          <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>Every plan includes a forecast, a live dashboard and a named strategist. No setup fees.</p>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Pricing</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Clear plans. <span className="text-gradient">Serious returns.</span></h2>
+          <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>Every plan includes a forecast, a live dashboard and a named strategist. No setup fees.</p>
         </div>
         <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
           <div className="glass neon-border spotlight relative rounded-2xl flex flex-col p-8" style={{ opacity: "1", transform: "perspective(1100px)" }}>
@@ -1671,8 +1682,8 @@ function ImportedSectionQuestionsAnswered() {
     <section className="relative px-5 py-24 sm:px-8 lg:py-32" id="faq">
       <div className="mx-auto max-w-3xl">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />FAQ</p>
-          <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Questions, <span className="text-gradient">answered</span></h2>
+          <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />FAQ</p>
+          <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Questions, <span className="text-gradient">answered</span></h2>
         </div>
         <div className="mt-12">
           <div className={"\x73pace-y-3"}>
@@ -1721,9 +1732,9 @@ function ImportedSectionLetSMapYour() {
       <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div className="min-w-0">
           <div className="max-w-2xl">
-            <p className="eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Contact</p>
-            <h2 className="mt-4 text-3xl font-semibold text-balance sm:text-4xl lg:text-5xl" style={{ opacity: "1", transform: "none" }}>Let's map your <span className="text-gradient">search advantage</span></h2>
-            <p className="mt-5 text-base text-pretty text-muted-foreground sm:text-lg" style={{ opacity: "1", transform: "none" }}>Tell us about your goals and we will come back with a free AI-powered audit and a growth forecast.</p>
+            <p className="eyebrow d4s-eyebrow inline-flex items-center gap-2 text-neon-cyan" style={{ opacity: "1", transform: "none" }}><span className={"size-1.5 rounded-full \x62g-neon-cyan \x73hadow-glow-cyan"} />Contact</p>
+            <h2 className="d4s-h2" style={{ opacity: "1", transform: "none" }}>Let's map your <span className="text-gradient">search advantage</span></h2>
+            <p className="d4s-sub" style={{ opacity: "1", transform: "none" }}>Tell us about your goals and we will come back with a free AI-powered audit and a growth forecast.</p>
           </div>
           <div className={"mt-10 \x73pace-y-4"}>
             <div className="glass flex items-center gap-4 rounded-2xl p-4" style={{ opacity: "1", transform: "none" }}>
@@ -1821,8 +1832,8 @@ function ImportedFooter() {
     <footer className={"relative \x62order-t \x62order-border px-5 pt-14 pb-8 sm:px-8"}>
       <div className={"\x62g-gradient-neon absolute \x69nset-x-0 -top-px mx-auto h-px max-w-3xl opacity-70"} aria-hidden="true" />
       <div className="mx-auto max-w-6xl">
-        <div className={"flex flex-col gap-10 \x6dd:\x66lex-row \x6dd:\x69tems-start \x6dd:\x6austify-between"}>
-          <div className="max-w-sm">
+        <nav className="d4s-footer-grid" aria-label="Footer">
+          <div className="d4s-footer-brand max-w-sm">
             <span className="inline-flex items-center gap-2.5">
               <svg className="size-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
                 <defs>
@@ -1843,35 +1854,49 @@ function ImportedFooter() {
             </span>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">AI-powered SEO &amp; digital marketing. We help ambitious brands win search today and in the AI-first era ahead.</p>
           </div>
-          <nav aria-label="Footer">
-            <ul className="grid grid-cols-2 gap-x-10 gap-y-1 sm:grid-cols-3">
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#services">Services</a>
-              </li>
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#about">About</a>
-              </li>
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#work">Work</a>
-              </li>
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#process">Process</a>
-              </li>
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#pricing">Pricing</a>
-              </li>
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#faq">FAQ</a>
-              </li>
-              <li>
-                <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#contact">Contact</a>
-              </li>
-            </ul>
-          </nav>
-        </div>
+          <div>
+            <p className="d4s-footer-heading">Explore</p>
+            <ul className="mt-4 space-y-1">
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#services">Services</a>
+                </li>
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#work">Work</a>
+                </li>
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#process">Process</a>
+                </li>
+              </ul>
+          </div>
+          <div>
+            <p className="d4s-footer-heading">Company</p>
+            <ul className="mt-4 space-y-1">
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#about">About</a>
+                </li>
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#testimonials">Testimonials</a>
+                </li>
+              </ul>
+          </div>
+          <div>
+            <p className="d4s-footer-heading">Get started</p>
+            <ul className="mt-4 space-y-1">
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#pricing">Pricing</a>
+                </li>
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#faq">FAQ</a>
+                </li>
+                <li>
+                  <a className="inline-flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-neon-cyan" href="#contact">Contact</a>
+                </li>
+              </ul>
+          </div>
+        </nav>
         <div className={"mt-12 flex flex-col-reverse items-start justify-between gap-4 \x62order-t \x62order-border pt-6 \x73m:\x66lex-row \x73m:\x69tems-center"}>
-          <p className="text-xs text-muted-foreground">© 2026 D4S. All rights reserved.</p>
-          <a className={"glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-xs font-medium transition-colors \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan"} href="#top">Back to top <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
+          <p className="text-sm text-muted-foreground">© 2026 D4S. All rights reserved.</p>
+          <a className={"glass inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors \x68over:\x62order-neon-cyan/\x360 hover:text-neon-cyan"} href="#top">Back to top <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a>
         </div>
       </div>
     </footer>
@@ -2032,23 +2057,82 @@ function ScrollProgressBar() {
   return <div className={"\x62g-gradient-neon fixed \x69nset-x-0 top-0 z-60 h-0.5 \x6frigin-left \x73hadow-glow-cyan"} style={{ transform: `scaleX(${progress})`, transition: "transform 0.15s linear" }} aria-hidden="true" />;
 }
 
-function CursorRing() {
-  const [cursor, setCursor] = useState<{ x: number; y: number; hot: boolean } | null>(null);
+/** Desktop-only neon cursor: a dot that tracks the pointer and a ring that trails it. Off on touch and reduced motion. */
+function NeonCursor() {
+  const dot = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (prefersReducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const root = document.documentElement;
+    const target = { x: -100, y: -100 };
+    const trail = { x: -100, y: -100 };
+    let hot = false;
+    let frame = 0;
+    const tick = () => {
+      trail.x += (target.x - trail.x) * 0.18;
+      trail.y += (target.y - trail.y) * 0.18;
+      if (ring.current) ring.current.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0)`;
+      frame = Math.abs(target.x - trail.x) + Math.abs(target.y - trail.y) > 0.1 ? requestAnimationFrame(tick) : 0;
+    };
     const move = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target : null;
-      setCursor({ x: event.clientX, y: event.clientY, hot: !!target?.closest("a, button, input, textarea, [role='button']") });
+      if (event.pointerType !== "mouse") return;
+      target.x = event.clientX;
+      target.y = event.clientY;
+      if (dot.current) dot.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
+      const element = event.target instanceof Element ? event.target : null;
+      const next = !!element?.closest("a, button, input, textarea, select, label, summary, [role='button'], [role='tab']");
+      if (next !== hot) {
+        hot = next;
+        root.classList.toggle("d4s-cursor-hot", hot);
+        if (inner.current) inner.current.style.transform = `scale(${hot ? 1.8 : 1})`;
+      }
+      root.classList.add("d4s-cursor-on");
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const leave = () => root.classList.remove("d4s-cursor-on");
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", leave);
+    window.addEventListener("blur", leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+      window.removeEventListener("blur", leave);
+      root.classList.remove("d4s-cursor-on", "d4s-cursor-hot");
+    };
+  }, []);
+  return (
+    <>
+      <div ref={ring} className="d4s-cursor-ring" aria-hidden="true">
+        <span ref={inner} className="d4s-cursor-ring-inner" />
+      </div>
+      <div ref={dot} className="d4s-cursor-dot" aria-hidden="true" />
+    </>
+  );
+}
+
+/** Feeds the pointer position to the card border and spotlight glow (desktop only). */
+function CardPointerGlow() {
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let current: HTMLElement | null = null;
+    const move = (event: PointerEvent) => {
+      const element = event.target instanceof Element ? event.target.closest<HTMLElement>(".neon-border, .spotlight") : null;
+      if (current && current !== element) {
+        current.style.removeProperty("--mx");
+        current.style.removeProperty("--my");
+      }
+      current = element;
+      if (!element) return;
+      const rect = element.getBoundingClientRect();
+      element.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      element.style.setProperty("--my", `${event.clientY - rect.top}px`);
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
   }, []);
-  if (!cursor) return null;
-  return (
-    <div className="pointer-events-none fixed top-0 left-0 z-70" style={{ transform: `translateX(${cursor.x}px) translateY(${cursor.y}px)`, transition: "transform 0.12s ease-out" }} aria-hidden="true">
-      <div className={"-mt-4 -ml-4 size-8 rounded-full \x62order \x62order-neon-cyan \x73hadow-glow-cyan"} style={{ transform: `scale(${cursor.hot ? 1.9 : 1})`, opacity: cursor.hot ? 0.9 : 0.55, transition: "transform 0.25s ease-out, opacity 0.25s ease-out" }} />
-    </div>
-  );
+  return null;
 }
 
 type Curtain = { label: string; phase: "in" | "out" };
