@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported site
+- The home page was imported from an existing site: its markup, data arrays and interactions all live in `src/routes/index.tsx`, with no extracted component files. Why: keeps the import editable in one place and matches the importer's layout.
+- `src/styles/site.css` holds the retained source styles and is injected raw by the route; class names written with `\x..` escapes resolve there, not through Tailwind. Why: rewriting them changes the cascade.
+- Interactions are React state plus JSX handlers; effects only for scroll, keyboard, timers and the hero canvas. No animation library. Why: the import adds no dependencies.
+- `.site-import/observations/` holds the source/preview check ledgers and screenshots; it is reference material, not app code.
